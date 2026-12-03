@@ -4,6 +4,7 @@
 ## 제출 양식
 
 - [결과물 제출 안내와 협업 도구 링크](결과물제출/README.md)
+- [미션 4-3 Notion 페이지](https://app.notion.com/p/4-3-42b9b98981248154b46bd4fed6692d81?source=copy_link)
 - [코랩 세션 리포트](코랩세션리포트.md)
 
 ## 보너스 과제

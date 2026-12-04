@@ -275,7 +275,7 @@
   ],
   "reviewedConceptReadbackMatched": true,
   "publicNotionAccessVerified": false,
-  "githubPushed": false,
+  "githubPushed": true,
   "collaborationSessionHeld": false,
   "shareableImportActive": false,
   "allFormExampleSourcesVerified": 15,
@@ -467,5 +467,11 @@
     "checked": "원문 줄바꿈·열 정렬·읽을 수 있는 행 높이. 전체 14행 값은 별도 읽기 검증.",
     "capturedAtKst": "2026-12-04 21:42:23"
   },
-  "recordedAtKst": "2026-12-04 21:46:18"
+  "recordedAtKst": "2026-12-04 21:46:18",
+  "githubUpload": {
+    "commit": "feeb94b751ef373f8c26419d18a3354698ac19bd",
+    "verifiedAtKst": "2026-12-04 21:57:38",
+    "verifiedFiles": 94,
+    "url": "https://github.com/blue592/content-workflow/commit/feeb94b751ef373f8c26419d18a3354698ac19bd"
+  }
 }

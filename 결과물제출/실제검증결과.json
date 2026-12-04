@@ -1,0 +1,471 @@
+{
+  "recordedAt": "2026-12-04T12:46:18.128Z",
+  "targetVersion": "2.49.8",
+  "active": true,
+  "localChecks": 24,
+  "isolatedInputRuntimePassed": true,
+  "fullGenerationAndNotionStoragePassed": true,
+  "strongAtomicCrossRunDeduplication": false,
+  "article": {
+    "url": "https://app.notion.com/p/42c9b989812481708563d74ce4e11960",
+    "generated": {
+      "instagram": 105,
+      "hashtags": 10,
+      "blogBody": 634,
+      "subheadings": 2,
+      "xWeight": 70
+    },
+    "reviewed": {
+      "instagram": 105,
+      "hashtags": 10,
+      "blogBody": 659,
+      "subheadings": 2,
+      "xWeight": 70
+    }
+  },
+  "concept": {
+    "url": "https://app.notion.com/p/42c9b989812481bd8f57c37185636e6e",
+    "generated": {
+      "instagram": 96,
+      "hashtags": 10,
+      "blogBody": 585,
+      "subheadings": 2,
+      "xWeight": 96
+    },
+    "reviewed": {
+      "instagramCharacters": 89,
+      "instagramHashtags": 10,
+      "blogBodyCharacters": 602,
+      "blogSubheadings": 2,
+      "xConservativeWeight": 92
+    }
+  },
+  "imageFiles": [
+    {
+      "file": "결과물/대표이미지.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 201119,
+      "sha256": "c90b7326c816398ea98d2f661a2ecf31a3e1f9511c2114545f3f261db009dc84"
+    },
+    {
+      "file": "결과물/두번째/42c9b989-8124-815d-916f-c6299263e075_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 223084,
+      "sha256": "b7bbf5d815ac39c9009710f93632238a9d6dedbed1bbd6f26c18ee6c26bdefe1"
+    },
+    {
+      "file": "결과물/두번째/42c9b989-8124-815d-916f-c6299263e075_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 197004,
+      "sha256": "7cb453c115702a2531fe6f22c737ce7a6b86caf27e87e4aa72138c61650ff023"
+    },
+    {
+      "file": "결과물/두번째/42c9b989-8124-815d-916f-c6299263e075_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 156915,
+      "sha256": "2b05fd345d6f3f0ce82a8497fd67c1018dec90718c42c44481ea26a81ce45fce"
+    },
+    {
+      "file": "결과물/두항목폼최종/예시선택22/42c9b989-8124-813c-908e-de349910f53a_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 216221,
+      "sha256": "1cab153abf614d632f92668fef2b6fb2efa1a26b1070e8b66416c91dbdee120e"
+    },
+    {
+      "file": "결과물/두항목폼최종/예시선택22/42c9b989-8124-813c-908e-de349910f53a_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 175058,
+      "sha256": "61e97bf4ee019dd88ae9b0e9ff3e93f64951c3071e5d6c278d76382bf9b9344d"
+    },
+    {
+      "file": "결과물/두항목폼최종/예시선택22/42c9b989-8124-813c-908e-de349910f53a_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 172756,
+      "sha256": "7f433a8d6d6c278f3bd0707f59a4fe76fe8970983245f77c6c6cd0c81f9e87af"
+    },
+    {
+      "file": "결과물/두항목폼최종/직접입력21/42c9b989-8124-8135-93f3-eddd9ecf1816_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 223485,
+      "sha256": "e9b4edce24ebcc6dca488784a601b9f6c1af2dd0bbe19b4c7e2031280cde4bab"
+    },
+    {
+      "file": "결과물/두항목폼최종/직접입력21/42c9b989-8124-8135-93f3-eddd9ecf1816_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 180190,
+      "sha256": "a80573f08e45f0570c22281fbd96e8add8d049860955e70510d7f15e6837535b"
+    },
+    {
+      "file": "결과물/두항목폼최종/직접입력21/42c9b989-8124-8135-93f3-eddd9ecf1816_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 177843,
+      "sha256": "ddf15d0ed312e7ee669a40383869442123a5339c74560646e5d8b7d394f7a42a"
+    },
+    {
+      "file": "결과물/블로그_X_이미지.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 196645,
+      "sha256": "60e9b06cce47305306cebb8b3affe1d9b2887e3870285699fefcd11ac7f50c46"
+    },
+    {
+      "file": "결과물/인스타그램_이미지.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 244017,
+      "sha256": "dbde5d0ccaffaae1f65f957b53c1a171a7f2767890db4be30d79a96456d6e995"
+    },
+    {
+      "file": "결과물/첫번째/42c9b989-8124-819a-a036-e219a786e5fe_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 251710,
+      "sha256": "1f5679d783710c5a33bd74186dc4082ba918b2286274bd72d5f8ba9918461ebe"
+    },
+    {
+      "file": "결과물/첫번째/42c9b989-8124-819a-a036-e219a786e5fe_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 245494,
+      "sha256": "3ac1dafcd30617fd5e7aaac6b8c7f2c6a87001e7fdbae0faf376cffe5b0140ac"
+    },
+    {
+      "file": "결과물/첫번째/42c9b989-8124-819a-a036-e219a786e5fe_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 188606,
+      "sha256": "a8a21214b8d6be8948f100605d8900a3c2014873356f2d099a8821f1434f9e78"
+    },
+    {
+      "file": "결과물/최종/42c9b989-8124-814c-8ca8-f5e45d7f16d5_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 244017,
+      "sha256": "dbde5d0ccaffaae1f65f957b53c1a171a7f2767890db4be30d79a96456d6e995"
+    },
+    {
+      "file": "결과물/최종/42c9b989-8124-814c-8ca8-f5e45d7f16d5_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 196645,
+      "sha256": "60e9b06cce47305306cebb8b3affe1d9b2887e3870285699fefcd11ac7f50c46"
+    },
+    {
+      "file": "결과물/최종/42c9b989-8124-814c-8ca8-f5e45d7f16d5_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 201119,
+      "sha256": "c90b7326c816398ea98d2f661a2ecf31a3e1f9511c2114545f3f261db009dc84"
+    },
+    {
+      "file": "결과물/최종_볼넷/42c9b989-8124-8131-8ebf-ebe00dd614c3_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 220739,
+      "sha256": "d12527f4733d88088c5dfe7144a12cf0eb46efc0997ed7e69c999d1f0f0bdf10"
+    },
+    {
+      "file": "결과물/최종_볼넷/42c9b989-8124-8131-8ebf-ebe00dd614c3_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 178184,
+      "sha256": "215d173945c28893b29409f77fbaa2c783aa3b6d36e9d95835640d98c29d7548"
+    },
+    {
+      "file": "결과물/최종_볼넷/42c9b989-8124-8131-8ebf-ebe00dd614c3_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 176802,
+      "sha256": "3bc321d61cde796c82079357a23ce117ebf06bed9b5cd60837e121b3beee16e4"
+    },
+    {
+      "file": "결과물/최종기사/42c9b989-8124-8108-b5ec-e7366d75d4fd_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 258663,
+      "sha256": "0ebb395881712e52bc937fdefb9a628268265c63e5d340e45c2f43445ae7c162"
+    },
+    {
+      "file": "결과물/최종기사/42c9b989-8124-8108-b5ec-e7366d75d4fd_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 247587,
+      "sha256": "5498ebbc65bdcfb5c9d13c22e34818a6044be619bb8546dc9e0ad10afecfb1fb"
+    },
+    {
+      "file": "결과물/최종기사/42c9b989-8124-8108-b5ec-e7366d75d4fd_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 188516,
+      "sha256": "777e202c4e0c04ed92a44a97fb6852cc4776c4f4de8dafb85973eeed74f2e6ff"
+    },
+    {
+      "file": "결과물/폼수정전/예시원문19/42c9b989-8124-8127-b12a-ede956507927_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 223534,
+      "sha256": "30b232a28d95a2e52b5f08e37087ab450bc11711d8b2fc654fc6878e48bbfd8d"
+    },
+    {
+      "file": "결과물/폼수정전/예시원문19/42c9b989-8124-8127-b12a-ede956507927_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 180270,
+      "sha256": "3062b5b4979463e96b774da4ed2021d7e12f51a7e61153547357e904653e2d5d"
+    },
+    {
+      "file": "결과물/폼수정전/예시원문19/42c9b989-8124-8127-b12a-ede956507927_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 182140,
+      "sha256": "494ef91e756cc4117b25224f503546edea89466499707b14f66c8820be049986"
+    },
+    {
+      "file": "결과물/폼수정전/입력갱신오류20/42c9b989-8124-81ec-9657-dbb809f1398d_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 280221,
+      "sha256": "7f0c03877a7a60ba8e9ca115b135e0fba92bb1ee5117cb2d4322ec1f1c0cab5a"
+    },
+    {
+      "file": "결과물/폼수정전/입력갱신오류20/42c9b989-8124-81ec-9657-dbb809f1398d_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 225639,
+      "sha256": "b70d7468ae91f1ee961ebf286b5e9b89409bcf6509b5efd1a209e9790ead2274"
+    },
+    {
+      "file": "결과물/폼수정전/입력갱신오류20/42c9b989-8124-81ec-9657-dbb809f1398d_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 227595,
+      "sha256": "2280a836b8df94ee2d0eb9ad251b897cfb72b6b815fb5d738a7f7a8128696367"
+    },
+    {
+      "file": "결과물/폼수정전/자동실행18/42c9b989-8124-81e6-bdc4-f175f8983a30_instagram.jpg",
+      "height": 1350,
+      "width": 1080,
+      "bytes": 279111,
+      "sha256": "e4e4846c27d1211f32d7bc20559faa1ef2e51f20df24485ae5716dbedd8e4f48"
+    },
+    {
+      "file": "결과물/폼수정전/자동실행18/42c9b989-8124-81e6-bdc4-f175f8983a30_landscape.jpg",
+      "height": 900,
+      "width": 1600,
+      "bytes": 224785,
+      "sha256": "c0506b095c14f726864f482c8423450803819ddb77cecdfeca4b04779c187c56"
+    },
+    {
+      "file": "결과물/폼수정전/자동실행18/42c9b989-8124-81e6-bdc4-f175f8983a30_original.jpg",
+      "height": 1024,
+      "width": 1024,
+      "bytes": 226331,
+      "sha256": "e037553235bf47f59bb12ee331e32f032fac06e235361809624bb44b87df5759"
+    }
+  ],
+  "reviewedConceptReadbackMatched": true,
+  "publicNotionAccessVerified": false,
+  "githubPushed": false,
+  "collaborationSessionHeld": false,
+  "shareableImportActive": false,
+  "allFormExampleSourcesVerified": 15,
+  "original20SheetRowsPreserved": true,
+  "formQuestionCount": 2,
+  "productionFormRuns": [
+    {
+      "execution": 18,
+      "startedAtKst": "2026-12-04 20:24:01",
+      "mode": "실제 폼 · NEWS-001",
+      "status": "전체 자동 실행 성공",
+      "resultUrl": "https://app.notion.com/p/42c9b989812481fa9d38efcc0ed67d9b"
+    },
+    {
+      "execution": 19,
+      "startedAtKst": "2026-12-04 20:33:01",
+      "mode": "실제 폼 · 예시만 선택 NEWS-028",
+      "status": "글·이미지·원문 연결 자동 성공",
+      "resultUrl": "https://app.notion.com/p/42c9b989812481d3ba0ac3fed02f16ae"
+    },
+    {
+      "execution": 20,
+      "startedAtKst": "2026-12-04 21:10:01",
+      "mode": "두 항목 폼 · 예시와 남은 직접 입력",
+      "status": "생성·결과 저장 후 접수 내역 갱신 실패. 기존 결과로 접수 내역만 보정",
+      "resultUrl": "https://app.notion.com/p/42c9b9898124810babb8da16dd721402"
+    },
+    {
+      "execution": 21,
+      "startedAtKst": "2026-12-04 21:16:01",
+      "mode": "두 항목 폼 · 직접 입력 도루",
+      "status": "전체 자동 실행 성공·입력 주제와 링크 일치",
+      "resultUrl": "https://app.notion.com/p/42c9b989812481d9ae7fda5ce19a8812"
+    },
+    {
+      "execution": 22,
+      "startedAtKst": "2026-12-04 21:19:01",
+      "mode": "두 항목 폼 · 예시만 선택 NEWS-021",
+      "status": "전체 자동 실행 성공·접수 내역의 주제·분류·기사 ID·원문·링크 자동 기록",
+      "resultUrl": "https://app.notion.com/p/42c9b989812481bdb15dc10672114c50"
+    }
+  ],
+  "captures": {
+    "originalBeforeWorkflowSaved": true,
+    "extraScreenshotsSaved": true,
+    "captureMethod": "사용자 명시 요청 PowerShell PrintWindow",
+    "originalFiveQuestionFormCaptured": false,
+    "log": "캡처/capture-log.jsonl",
+    "files": [
+      {
+        "capturedAt": "2026-12-04 21:23:12",
+        "timezone": "Asia/Seoul",
+        "file": "02_폼수정후_제출확인.png",
+        "windowTitle": "야구 컨텐츠 만들기 | 개념 - Chrome",
+        "width": 1660,
+        "height": 894,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "CF9E2A21F0B1075DEF173A8D73888B0C7EEBDAFE5EDA1C965B463FC7CF9F7575"
+      },
+      {
+        "capturedAt": "2026-12-04 21:23:50",
+        "timezone": "Asia/Seoul",
+        "file": "03_폼수정후_제출성공_전체창.png",
+        "windowTitle": "야구 컨텐츠 만들기 | 개념 - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "D7940B3D5ED18FB40002C7664E11B8F77DA1295018FA12E6C30C40461B9EC001"
+      },
+      {
+        "capturedAt": "2026-12-04 21:27:07",
+        "timezone": "Asia/Seoul",
+        "file": "04_폼수정후_예시선택_상단.png",
+        "windowTitle": "야구 컨텐츠 만들기 | 개념 - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "3B901FD422D794D3A5A896AAD79F3C0048F62FB86F9A84D94B4CE0A705EBFDDF"
+      },
+      {
+        "capturedAt": "2026-12-04 21:28:59",
+        "timezone": "Asia/Seoul",
+        "file": "05_폼수정후_직접입력_하단.png",
+        "windowTitle": "야구 콘텐츠 만들기 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "7799461802E026F30B09B8C779A00C31E5506491365E5CC11C1A683F07C7CA77"
+      },
+      {
+        "capturedAt": "2026-12-04 21:30:13",
+        "timezone": "Asia/Seoul",
+        "file": "06_수정전_첫생성_태그3.png",
+        "windowTitle": "해솔의 9회 끝내기 안타로 5-4 승리 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "BCDAC72A1B5B65DC0F0F704A91CCEF7B8838EC1C574457F3A71F8177737C3141"
+      },
+      {
+        "capturedAt": "2026-12-04 21:31:11",
+        "timezone": "Asia/Seoul",
+        "file": "07_수정전_첫생성_긴블로그.png",
+        "windowTitle": "해솔의 9회 끝내기 안타로 5-4 승리 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "09CBD644A7D06A6B2A3471AC9DBDF4E9B045D6577851DF848B577F1F1EE61E8D"
+      },
+      {
+        "capturedAt": "2026-12-04 21:32:55",
+        "timezone": "Asia/Seoul",
+        "file": "08_수정후_전체워크플로_자동실행.png",
+        "windowTitle": "▶️ 미션 4-3 · 야구 콘텐츠 자동 생성 - n8n - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "2F56BF2E06201C9071AAF18E09AB21F1CDA7B7D2116D4BEA4F139BE62EE63BFA"
+      },
+      {
+        "capturedAt": "2026-12-04 21:34:36",
+        "timezone": "Asia/Seoul",
+        "file": "09_수정후_접수내역_주제분류원문자동표시.png",
+        "windowTitle": "김하준의 데뷔 첫 홈런 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "55F5D693E9B79BD1E210089EAA956A46D639DC2EADE90396E4D73D975AAC7379"
+      },
+      {
+        "capturedAt": "2026-12-04 21:40:44",
+        "timezone": "Asia/Seoul",
+        "file": "10_프로젝트개요_작업과정.png",
+        "windowTitle": "미션 4-3 | 야구 콘텐츠 자동 생성 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "F7CDAA9248F318FC9674A911CADBC9DCBC47BB5D453D83ED5CC3BF390F162B1C"
+      },
+      {
+        "capturedAt": "2026-12-04 21:41:44",
+        "timezone": "Asia/Seoul",
+        "file": "11_수정후_태그10_여백이미지.png",
+        "windowTitle": "해솔의 9회 끝내기 안타로 5-4 승리 | Notion - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "1B3AA4BAA67D8D1656E5C6FDE553054D721B5DE116F1BB07D8C91C3D45451A07"
+      },
+      {
+        "capturedAt": "2026-12-04 21:42:23",
+        "timezone": "Asia/Seoul",
+        "file": "12_예시별가상원문_추가범위.png",
+        "windowTitle": "본과정 미션3 - 가상 야구 뉴스 20건 - Google Sheets - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "18E1CB835167C188D061BE816ABEC79D22D821B93C4274559162EEF7D18B1364"
+      },
+      {
+        "capturedAt": "2026-12-04 21:45:28",
+        "timezone": "Asia/Seoul",
+        "file": "13_최종입력폼_시작화면.png",
+        "windowTitle": "야구 컨텐츠 만들기 | 개념 - Chrome",
+        "width": 2490,
+        "height": 1341,
+        "method": "PowerShell PrintWindow",
+        "userRequested": true,
+        "sha256": "50BF39210854F034FC5EDBADCB02C2F29C7C5478D4DBF059B4A9512FF995C65F"
+      }
+    ]
+  },
+  "distinctJpegFiles": 30,
+  "sourceSheetVisualCheck": {
+    "file": "캡처/12_예시별가상원문_추가범위.png",
+    "selectedRange": "가상뉴스!A22:F35",
+    "visibleRows": "22~26과 다음 행 일부",
+    "checked": "원문 줄바꿈·열 정렬·읽을 수 있는 행 높이. 전체 14행 값은 별도 읽기 검증.",
+    "capturedAtKst": "2026-12-04 21:42:23"
+  },
+  "recordedAtKst": "2026-12-04 21:46:18"
+}

@@ -473,5 +473,22 @@
     "verifiedAtKst": "2026-12-04 21:57:38",
     "verifiedFiles": 94,
     "url": "https://github.com/blue592/content-workflow/commit/feeb94b751ef373f8c26419d18a3354698ac19bd"
+  },
+  "blogCharacterCountClarification": {
+    "scope": "제출 문서의 표시 기준. 과거 실행·검토 당시 검사값은 원문 보존",
+    "displayRule": "제목·소제목 제외, 공백 포함, 줄바꿈 제외",
+    "article": {
+      "paragraphs": 3,
+      "withParagraphNewlines": 659,
+      "spacesIncludedNewlinesExcluded": 655,
+      "allWhitespaceExcluded": 499
+    },
+    "concept": {
+      "paragraphs": 3,
+      "withParagraphNewlines": 602,
+      "spacesIncludedNewlinesExcluded": 598,
+      "allWhitespaceExcluded": 453
+    },
+    "note": "기존 659자와 602자는 도입·본문 3문단을 빈 줄로 연결한 구분 문자 4자를 포함한 값이다. 본문 문구는 수정하지 않았다."
   }
 }

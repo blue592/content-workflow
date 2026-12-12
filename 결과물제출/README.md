@@ -32,6 +32,6 @@ Notion은 입력·기록·저장을, Google Sheets는 가상 기사 원문 조�
 - [워크플로우 설명](워크플로우설명.md) · [n8n 전체 화면](캡처/01_전체.png)
 - [플랫폼별 프롬프트](프롬프트템플릿.md) · [수정 과정](템플릿자동화_변경검증.md)
 - [최신 NEWS-021 결과 텍스트](NEWS-021_결과비교.md) · [결과 제출 양식](미션4-3_결과제출_템플릿.md)
-- 과거 이미지와 작업 과정의 기록입니다. 실제 실행 내역은 위 Notion 검증 기록을 참고합니다. [대표 이미지](https://github.com/blue592/content-workflow/blob/main/%EA%B2%B0%EA%B3%BC%EB%AC%BC%EC%A0%9C%EC%B6%9C/%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.jpg) · [협업 도구 화면](https://github.com/blue592/content-workflow/blob/main/%EA%B2%B0%EA%B3%BC%EB%AC%BC%EC%A0%9C%EC%B6%9C/%EA%B2%B0%EA%B3%BC%EB%AC%BC/%ED%98%91%EC%97%85%EB%8F%84%EA%B5%AC%ED%8E%98%EC%9D%B4%EC%A7%80.png)
+- [인스타그램 대표 이미지](결과물/인스타그램_대표이미지.png) · [X·트위터 대표 이미지](결과물/X_트위터_대표이미지.png) · [블로그 대표 이미지](결과물/블로그_대표이미지.png) · AI 생성 이미지 · 출처: NEWS-021 · [협업 도구 화면](https://github.com/blue592/content-workflow/blob/main/%EA%B2%B0%EA%B3%BC%EB%AC%BC%EC%A0%9C%EC%B6%9C/%EA%B2%B0%EA%B3%BC%EB%AC%BC/%ED%98%91%EC%97%85%EB%8F%84%EA%B5%AC%ED%8E%98%EC%9D%B4%EC%A7%80.png)
 
 평가자 보기 권한 미확인. A/B 비교 및 실제 게시·반응 수집 기록 없음.

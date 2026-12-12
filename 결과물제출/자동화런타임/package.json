@@ -1,1 +1,0 @@
-{"name":"mission43-content-runtime","version":"3.0.0","private":true,"type":"module","scripts":{"test":"node --test test.mjs","start":"node server.mjs"},"dependencies":{"sharp":"0.34.5","twitter-text":"3.1.0"},"engines":{"node":">=22"}}

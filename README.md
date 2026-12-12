@@ -17,6 +17,7 @@
 | Google Sheets | 가상 뉴스 원문 조회 | 원문과 기사 ID를 일관되게 관리 |
 | Notion | 입력·결과·작업 기록 | 결과와 실행 근거를 한곳에서 확인 |
 | OpenAI API | 글·이미지 생성 및 검토 | 기존 적용 설정: gpt-4.1 / gpt-image-2.6-flare |
+| ChatGPT | 최종 글 보완 및 대표 이미지 제작 | 한 장면을 세 플랫폼에 공통으로 사용 |
 
 ## 3. 작업 과정 요약
 | 단계 | 작업 내용 | 결과 |
@@ -31,6 +32,7 @@
 ```text
 content-workflow/
 ├── README.md
+├── assets/n8n/ (노드 아이콘 6종)
 ├── 워크플로우설명.md
 ├── 워크플로우구조.png
 ├── 프롬프트템플릿.md
@@ -113,16 +115,16 @@ content-workflow/
 |---|---|---|
 | [워크플로우구조.png](./%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0%EA%B5%AC%EC%A1%B0.png) | n8n | 29개 노드 검토용 사본 전체 화면 |
 | [워크플로우내보내기.json](./%EC%9B%8C%ED%81%AC%ED%94%8C%EB%A1%9C%EC%9A%B0%EB%82%B4%EB%B3%B4%EB%82%B4%EA%B8%B0.json) | n8n | 기존 29개 노드 내보내기 원본, active=false |
-| [결과물/대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | AI 생성 이미지·규격 변환 | 선정한 공통 이미지의 블로그용 1080×1080 PNG |
-| [결과물/인스타그램_대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | AI 생성 이미지·규격 변환 | 1080×1350 변환본 |
-| [결과물/X_트위터_대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/X_%ED%8A%B8%EC%9C%84%ED%84%B0_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | AI 생성 이미지·규격 변환 | 1600×900 변환본 |
+| [결과물/대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | ChatGPT · 규격 변환 | 선정한 공통 이미지의 블로그용 1080×1080 PNG |
+| [결과물/인스타그램_대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | ChatGPT · 규격 변환 | 1080×1350 변환본 |
+| [결과물/X_트위터_대표이미지.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/X_%ED%8A%B8%EC%9C%84%ED%84%B0_%EB%8C%80%ED%91%9C%EC%9D%B4%EB%AF%B8%EC%A7%80.png) | ChatGPT · 규격 변환 | 1600×900 변환본 |
 | [결과물/노션 페이지캡쳐.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%85%B8%EC%85%98%20%ED%8E%98%EC%9D%B4%EC%A7%80%EC%BA%A1%EC%B3%90.png) | Notion | 2026-12-04 21:40:44 KST에 보관한 프로젝트 개요·작업 과정 화면 |
 | [결과물/노션스크린샷_인스타그램.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%85%B8%EC%85%98%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8.png) | Notion | 기존 NEWS-021 수동 보완본 캡처; 최신 이미지 반영 후 재캡처 대상 |
 | [결과물/노션스크린샷_블로그.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%85%B8%EC%85%98%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_%EB%B8%94%EB%A1%9C%EA%B7%B8.png) | Notion | 기존 NEWS-021 수동 보완본 캡처; 최신 이미지 반영 후 재캡처 대상 |
 | [결과물/노션스크린샷_X_트위터.png](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%85%B8%EC%85%98%EC%8A%A4%ED%81%AC%EB%A6%B0%EC%83%B7_X_%ED%8A%B8%EC%9C%84%ED%84%B0.png) | Notion | 기존 NEWS-021 수동 보완본 캡처; 최신 이미지 반영 후 재캡처 대상 |
-| [결과물/인스타그램.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8.md) | n8n·OpenAI API·ChatGPT 또는 사용자 | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
-| [결과물/블로그.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%B8%94%EB%A1%9C%EA%B7%B8.md) | n8n·OpenAI API·ChatGPT 또는 사용자 | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
-| [결과물/X_트위터.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/X_%ED%8A%B8%EC%9C%84%ED%84%B0.md) | n8n·OpenAI API·ChatGPT 또는 사용자 | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
+| [결과물/인스타그램.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EC%9D%B8%EC%8A%A4%ED%83%80%EA%B7%B8%EB%9E%A8.md) | n8n·OpenAI API·ChatGPT | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
+| [결과물/블로그.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/%EB%B8%94%EB%A1%9C%EA%B7%B8.md) | n8n·OpenAI API·ChatGPT | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
+| [결과물/X_트위터.md](./%EA%B2%B0%EA%B3%BC%EB%AC%BC/X_%ED%8A%B8%EC%9C%84%ED%84%B0.md) | n8n·OpenAI API·ChatGPT | 기존 실행 59 원문과 후속 수동 보완문 비교 및 규격 |
 | [프롬프트템플릿.md](./%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8%ED%85%9C%ED%94%8C%EB%A6%BF.md) | OpenAI API·n8n | 기존 실제 프롬프트 및 적용본 이력 |
 | [보너스/보너스미션.md](./%EB%B3%B4%EB%84%88%EC%8A%A4/%EB%B3%B4%EB%84%88%EC%8A%A4%EB%AF%B8%EC%85%98.md) | 미실행 | 톤앤매너 비교 작성 양식 |
 

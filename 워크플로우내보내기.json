@@ -21,8 +21,8 @@
       "type": "n8n-nodes-base.notionTrigger",
       "typeVersion": 1.1,
       "position": [
-        48,
-        -352
+        576,
+        80
       ],
       "id": "63d4ee43-21e6-5424-84c0-43f9a52077d7"
     },
@@ -31,8 +31,8 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -304,
-        -208
+        352,
+        80
       ],
       "name": "수동으로 최근 요청 확인",
       "id": "b0dbacd2-0983-51d6-9e99-76b064cacc81"
@@ -68,8 +68,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        -144,
-        -208
+        464,
+        240
       ],
       "id": "afea0612-def7-5ad4-987f-e1aa7785a2b0"
     },
@@ -81,8 +81,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        -208
+        592,
+        240
       ],
       "id": "b4e24571-c9bf-588a-a5b4-b5b1cd9d76d5"
     },
@@ -94,8 +94,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        160,
-        -208
+        720,
+        112
       ],
       "id": "57be00de-6652-5045-9119-36e3771c533d"
     },
@@ -107,8 +107,8 @@
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        320,
-        -208
+        896,
+        112
       ],
       "id": "0d483210-e536-5f0a-bd68-23494cf49d2e"
     },
@@ -141,8 +141,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        528,
-        -192
+        1136,
+        128
       ],
       "id": "34ea0429-15a6-5555-99ba-6579c600beb6"
     },
@@ -155,8 +155,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1552,
-        -112
+        2432,
+        240
       ],
       "id": "890d3935-a4ba-5c3b-bbdf-220c5848266d"
     },
@@ -169,8 +169,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        720,
-        -208
+        1312,
+        112
       ],
       "id": "abef8fb7-1559-53cd-bbfb-411e0572fbe2"
     },
@@ -203,8 +203,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        928,
-        -208
+        1552,
+        112
       ],
       "id": "eb6ec4db-92e4-563f-9aa1-2cf70382ce64"
     },
@@ -226,8 +226,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1136,
-        -224
+        1808,
+        96
       ],
       "id": "bfb78de9-b714-52fe-95da-e82682cf1257",
       "onError": "continueRegularOutput",
@@ -244,8 +244,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1280,
-        -224
+        2048,
+        96
       ],
       "id": "a580fa00-afb9-5fba-99e0-dc1c0ef36252"
     },
@@ -271,8 +271,8 @@
       "typeVersion": 4.2,
       "name": "지속 작업 시작",
       "position": [
-        1792,
-        -80
+        3024,
+        272
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -287,8 +287,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        544,
-        176
+        960,
+        608
       ],
       "id": "69092dbc-37e9-5733-8b27-6cf693a871f5"
     },
@@ -321,8 +321,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        688,
-        176
+        1104,
+        480
       ],
       "id": "0db344c4-a768-5e64-9151-6fbdc64fd7fb"
     },
@@ -355,8 +355,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        864,
-        416
+        1376,
+        688
       ],
       "id": "ec23292c-6484-53f8-9ee6-ac142ede73c8"
     },
@@ -389,8 +389,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1056,
-        896
+        1216,
+        944
       ],
       "id": "ac29379e-eb3d-5c2c-bb9f-02d2f1605742"
     },
@@ -423,8 +423,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1232,
-        1104
+        1328,
+        1504
       ],
       "id": "ed6964af-2022-5537-9dc0-13cd89b0100f"
     },
@@ -457,8 +457,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
-        1328
+        2240,
+        1536
       ],
       "id": "ecf2af7c-257c-53d5-88ea-a423b478c12b"
     },
@@ -495,8 +495,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1216,
-        192
+        1856,
+        528
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -526,8 +526,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1360,
-        704
+        2432,
+        688
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -557,8 +557,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1296,
-        880
+        1360,
+        944
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -580,8 +580,8 @@
       "typeVersion": 4.2,
       "name": "보관 파일 읽기",
       "position": [
-        1536,
-        1088
+        1600,
+        1440
       ],
       "retryOnFail": false,
       "id": "ddbab76f-d845-598e-b6a2-4302d82998fe"
@@ -627,8 +627,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1808,
-        1088
+        3040,
+        1440
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -643,8 +643,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2816,
-        704
+        3152,
+        464
       ],
       "id": "eede961a-54f1-53ca-aff9-3dd6f02b9c92"
     },
@@ -670,8 +670,8 @@
       "typeVersion": 4.2,
       "name": "응답 보관 및 다음 작업",
       "position": [
-        3056,
-        768
+        3264,
+        1200
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -686,8 +686,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1712,
-        1312
+        2416,
+        1520
       ],
       "id": "b20b3a42-e574-594f-8983-320022c4a5d6"
     },
@@ -700,23 +700,24 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1920,
-        1440
+        2416,
+        1680
       ],
       "id": "c2079638-e83a-5431-86ea-0011e8a95158"
     },
     {
       "parameters": {
-        "content": "## V3 · 자동 실행 검증용 (게시 전 OFF)\n시트 오류 → 재시도 1회 → 반려 후 다음 요청\n원본 보관과 픽셀 변환은 저장 서비스가 담당합니다. n8n은 파일 정보 3개를 분리·검증하고 원본과 함께 검수합니다.",
-        "height": 260,
-        "width": 950
+        "content": "# 01 Google 시트 수정 내용 확인",
+        "width": 3344,
+        "height": 496,
+        "color": 5
       },
-      "name": "연결 전 안내",
+      "name": "01 Google 시트 수정 내용 확인",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        -672
+        128,
+        -32
       ],
       "id": "b1954fc2-3918-561a-8377-60ae7b0bd611"
     },
@@ -749,8 +750,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1440,
-        -224
+        2304,
+        96
       ],
       "id": "5f79d51a-f856-5956-9fa0-d876ed4f5a94"
     },
@@ -783,8 +784,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        848,
-        176
+        1280,
+        480
       ],
       "id": "d24935e7-3cb2-5df2-a1fa-05de337798e2"
     },
@@ -817,8 +818,8 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
-        48
+        1744,
+        464
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -833,8 +834,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1536,
-        880
+        1520,
+        944
       ],
       "id": "102a6364-daa5-57cb-a54c-97f4f7ab7eca"
     },
@@ -860,8 +861,8 @@
       "typeVersion": 4.2,
       "name": "단색 띠 제거 · PNG 3규격 변환 요청",
       "position": [
-        1856,
-        880
+        1696,
+        944
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
@@ -896,8 +897,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        1056,
-        432
+        1824,
+        672
       ],
       "id": "e0ae2abf-bc50-5faf-89e7-c2782a9a60db"
     },
@@ -909,8 +910,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1264,
-        432
+        1936,
+        960
       ],
       "id": "c549fe64-8e42-5998-9155-fa8444691b82"
     },
@@ -920,8 +921,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1472,
-        416
+        2096,
+        944
       ],
       "parameters": {
         "rules": {
@@ -1009,8 +1010,8 @@
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
-        1952,
-        416
+        2480,
+        1072
       ],
       "parameters": {
         "mode": "append",
@@ -1025,8 +1026,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1712,
-        256
+        2288,
+        928
       ],
       "id": "b9d8dbfd-0bd0-5d3f-8e92-0f7f821e4f09"
     },
@@ -1038,8 +1039,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1712,
-        432
+        2288,
+        1072
       ],
       "id": "14e90dc0-d308-5a3f-b828-8b8cd7644dd8"
     },
@@ -1051,8 +1052,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1712,
-        608
+        2288,
+        1232
       ],
       "id": "90434b51-cc90-5a99-b8de-f9225415ff16"
     },
@@ -1064,8 +1065,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2144,
-        432
+        2624,
+        1088
       ],
       "id": "e732688b-4713-5d0a-ada1-d35047a74424"
     },
@@ -1098,8 +1099,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        2352,
-        432
+        2768,
+        1088
       ],
       "id": "2b223e80-f868-57f1-b0dd-e7c3cbc41618"
     },
@@ -1111,8 +1112,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2560,
-        544
+        2912,
+        1216
       ],
       "id": "d0a436ba-e10b-521a-a19a-c46d2370141c"
     },
@@ -1140,12 +1141,60 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        2560,
-        336
+        2928,
+        1072
       ],
       "retryOnFail": false,
       "onError": "continueRegularOutput",
       "id": "b1afef02-702e-5a22-9e1d-c6a1cca356f1"
+    },
+    {
+      "parameters": {
+        "content": "# 02 글 생성과 작성자 검토",
+        "width": 3344,
+        "height": 448,
+        "color": 4
+      },
+      "name": "02 글 생성과 작성자 검토",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        128,
+        464
+      ],
+      "id": "db2a99c8-8f3c-52eb-932e-220730560a27"
+    },
+    {
+      "parameters": {
+        "content": "# 03 이미지 생성과 규격 검수",
+        "width": 3344,
+        "height": 512,
+        "color": 6
+      },
+      "name": "03 이미지 생성과 규격 검수",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        128,
+        912
+      ],
+      "id": "89b03ce3-c52a-5743-bc9a-965ee73e6822"
+    },
+    {
+      "parameters": {
+        "content": "# 04 노션 저장하고 확인하기",
+        "width": 3344,
+        "height": 464,
+        "color": 3
+      },
+      "name": "04 노션 저장하고 확인하기",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        128,
+        1424
+      ],
+      "id": "46c46f01-4e77-5c1f-a5fc-7f2790c73fb9"
     }
   ],
   "pinData": {},

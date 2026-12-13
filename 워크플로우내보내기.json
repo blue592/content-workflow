@@ -1,5 +1,5 @@
 {
-  "name": "미션 4-3 · v4-rc1 · 노션 입력과 글·이미지 검수 분리",
+  "name": "미션 4-3 · v4 최종 · 야구 콘텐츠 자동 생성",
   "nodes": [
     {
       "parameters": {
@@ -17,40 +17,40 @@
         },
         "simple": false
       },
+      "id": "3a59ef9f-ecf2-40ea-87c2-9a12af16db70",
       "name": "Notion 폼 새 응답",
       "type": "n8n-nodes-base.notionTrigger",
       "typeVersion": 1.1,
       "position": [
         720,
         192
-      ],
-      "id": "63d4ee43-21e6-5424-84c0-43f9a52077d7"
+      ]
     },
     {
       "parameters": {
         "jsCode": "const CONFIG={\"inputSourceId\":\"00000000-0000-4000-8000-000000000001\",\"outputSourceId\":\"00000000-0000-4000-8000-000000000002\",\"platformSourceId\":\"00000000-0000-4000-8000-000000000003\",\"spreadsheetId\":\"REPLACE_GOOGLE_SHEET_ID\",\"sheetRange\":\"가상뉴스!A1:Z1000\",\"textModel\":\"gpt-4.1\",\"imageModel\":\"gpt-image-2.6-flare\",\"notionVersion\":\"2025-09-03\"};\n\nreturn await (function normalize(){const seen = new Set();const pick=p=>(Array.isArray(p)?p:p?.multi_select??(p?.select?[p.select]:[p])).map(v=>String(v?.name??(typeof v==='string'?v:'')).trim()).filter(Boolean);\nconst read=p=>p?.title||p?.rich_text?(p.title??p.rich_text).map(t=>t.plain_text??t.text?.content??'').join('').trim():pick(p)[0]??'';\nreturn $input.all().map((item,i)=>{\nconst raw=item.json,p=raw.properties??raw,id=String(raw.id??'');\nconst get=k=>p[Object.keys(p).find(v=>v.replace(/\\s/g,'')===k)];\nconst choices=pick(get('예시주제선택')), choice=choices[0]??'';\nconst groups=pick(get('직접입력시분류'));\nconst fallback=read(p['주제']??Object.values(p).find(v=>Array.isArray(v?.title)));\nconst direct=read(get('직접입력'))||(['새 제출물','New submission'].includes(fallback)?'':fallback);\nconst isDirect=!choice||choice.replace(/\\s/g,'')==='직접입력';\nconst title=isDirect?direct:choice.replace(/^[^·]+·\\s*/,'').replace(/\\s*📄\\s*NEWS-\\d+\\s*$/,'').trim();\nconst exampleIds={\"김하준의 데뷔 첫 홈런\":\"NEWS-021\",\"이도윤의 시즌 첫 완봉승\":\"NEWS-022\",\"박서준의 10경기 연속 안타\":\"NEWS-023\",\"정민재의 부상 복귀 첫 경기\":\"NEWS-024\",\"최지호의 3경기 연속 세이브\":\"NEWS-025\",\"서울 블루윙스의 3연승\":\"NEWS-026\",\"부산 웨이브스의 신인 선수 영입\":\"NEWS-027\",\"인천 마리너스의 새 유니폼 공개\":\"NEWS-028\",\"대전 스파크스의 홈 개막전 예고\":\"NEWS-029\",\"광주 레드폭스의 팬 사인회 소식\":\"NEWS-030\",\"해솔의 9회 끝내기 안타로 5-4 승리\":\"NEWS-001\",\"8회 역전 3점 홈런\":\"NEWS-031\",\"무사 만루를 막은 연속 삼진\":\"NEWS-032\",\"연장 11회 결승 2루타\":\"NEWS-033\",\"홈 보살로 막아낸 동점 득점\":\"NEWS-034\"};const articleId=isDirect?'':exampleIds[title]||'';const body='',sourceUrl='',sourceName='';let reason='';if(choices.length>1)reason='예시 주제 또는 직접 입력 중 하나만 선택해 주세요.';else if(isDirect&&groups.length>1)reason='분류를 한 개만 선택해 주세요.';else if(!isDirect&&choice.match(/NEWS-\\d+/)?.[0]&&choice.match(/NEWS-\\d+/)[0]!==articleId)reason='예시와 기사 ID 불일치';else if(!/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(id))reason='요청 페이지 ID가 없습니다.';else if(choice==='직접 입력'&&!direct)reason='직접 입력을 선택했다면 주제를 적어 주세요.';else if(!title||title.length>500||body.length>16000)reason='주제(1~500자) 또는 원문(최대 16000자)을 확인하세요.';else if(articleId&&!/^NEWS-\\d+$/.test(articleId))reason='기사 ID는 NEWS-001 형식이어야 합니다.';else if(!isDirect&&!articleId&&!body)reason='선택한 예시의 원문 연결이 없습니다. 기사 ID 또는 원문을 확인하세요.';else if(seen.has(id.replaceAll('-','').toLowerCase()))reason='동일 실행 안의 중복 요청입니다.';if(!reason)seen.add(id.replaceAll('-','').toLowerCase());return{json:{requestId:id, title, articleId, body, sourceUrl, sourceName,category:isDirect?(groups[0]||read(p['분류'])):choice.split('·')[0]?.trim(),status:reason?'rejected':'accepted',reason,valid:!reason,config:CONFIG},pairedItem:{item:i}};});}).call(this);"
       },
+      "id": "d64c09de-36b5-4d8b-9f09-bcc8138bc06c",
       "name": "입력 정리",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         848,
         192
-      ],
-      "id": "57be00de-6652-5045-9119-36e3771c533d"
+      ]
     },
     {
       "parameters": {
         "options": {}
       },
+      "id": "c0bf3e5d-5c94-4fcd-8dc8-03b61016f4c1",
       "name": "요청별 순차 처리",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
         1024,
         192
-      ],
-      "id": "0d483210-e536-5f0a-bd68-23494cf49d2e"
+      ]
     },
     {
       "parameters": {
@@ -77,42 +77,42 @@
         },
         "options": {}
       },
+      "id": "123e31bd-110e-40ea-bf81-65211e128fa7",
       "name": "입력 유효",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1264,
         208
-      ],
-      "id": "34ea0429-15a6-5555-99ba-6579c600beb6"
+      ]
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "return {json:{status:'rejected',reason:$json.reason||'검색 조건 없음',requestId:$json.requestId}};"
       },
+      "id": "845a9875-890b-462b-9af5-868151ccae21",
       "name": "입력 반려",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2592,
         288
-      ],
-      "id": "890d3935-a4ba-5c3b-bbdf-220c5848266d"
+      ]
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "return {json:$json};"
       },
+      "id": "24543de0-9179-4ebf-bf97-3dd895a7c923",
       "name": "요청 복원",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1440,
         192
-      ],
-      "id": "abef8fb7-1559-53cd-bbfb-411e0572fbe2"
+      ]
     },
     {
       "parameters": {
@@ -139,14 +139,14 @@
         },
         "options": {}
       },
+      "id": "804efba2-edd5-4fb0-86d1-f8bc24d39a17",
       "name": "시트 검색 조건 확인",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1680,
         192
-      ],
-      "id": "eb6ec4db-92e4-563f-9aa1-2cf70382ce64"
+      ]
     },
     {
       "parameters": {
@@ -162,6 +162,7 @@
           "timeout": 30000
         }
       },
+      "id": "322e4e16-34ba-4d17-8144-0349afd090fa",
       "name": "Google Sheets 원문 읽기",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -169,30 +170,29 @@
         1936,
         176
       ],
-      "id": "bfb78de9-b714-52fe-95da-e82682cf1257",
-      "onError": "continueRegularOutput",
       "retryOnFail": true,
       "maxTries": 2,
-      "waitBetweenTries": 2000
+      "waitBetweenTries": 2000,
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "const req=$('요청 복원').item.json;\nconst stop=reason=>({json:{...req,valid:false,status:'rejected',reason}});\nif($json.error||Number($json.statusCode)>=400){\n const code=String($json.error?.httpCode??$json.statusCode??$json.error?.statusCode??'');\n return stop(['401','403'].includes(code)?'Google Sheets 인증 또는 읽기 권한 확인':'Google Sheets 조회 실패 · 연결과 인증 확인');\n}\nconst rows=$json.values;\nif(!Array.isArray(rows)||!rows.length)return stop('시트 조회 실패 또는 빈 시트');\nconst [id,t,b]=['기사 ID','제목','본문'].map(k=>rows[0].indexOf(k));\nif(Math.min(id,t,b)<0)return stop('시트 열 이름 불일치');\nconst clean=x=>String(x??'').normalize('NFC').trim().replace(/\\s+/g,' ').toLowerCase();\nconst q=clean(req.title);\nconst list=rows.slice(1);\nconst matches=list.filter(r=>req.articleId?r[id]===req.articleId:q&&clean(r[t]).includes(q));\nif(matches.length!==1)return stop('일치하는 기사 '+matches.length+'건. 제목을 구체적으로 입력하세요.');\nconst row=matches[0],articleId=row[id],title=String(row[t]??'').trim(),body=String(row[b]??'').trim();\nif(!/^NEWS-\\d{3,}$/.test(articleId)||list.filter(r=>r[id]===articleId).length!==1||!title||title.length>500||!body||body.length>16000)return stop('기사 ID 중복 또는 원문 누락·길이 오류');\nreturn {json:{valid:true,requestId:req.requestId,articleId,title,body,category:req.category,sourceName:'가상뉴스',sourceUrl:''}};"
       },
+      "id": "8b342d86-c55d-4954-932d-f1d1a09cc4d0",
       "name": "본문 확정",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2176,
         176
-      ],
-      "id": "a580fa00-afb9-5fba-99e0-dc1c0ef36252"
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/start",
+        "url": "http://mission43-shared-v3:8787/shared-v3/start",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({input:$json,executionId:$execution.id}) }}",
@@ -207,6 +207,7 @@
           "timeout": 900000
         }
       },
+      "id": "9823224a-923d-4f01-af87-8d1545499501",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "지속 작업 시작",
@@ -215,22 +216,21 @@
         304
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "40735d9c-642a-54b8-af20-88330d7f6f18"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "const s = $json.driver ? $json : $json.body;\nif (!s?.driver) throw Error('저장 서비스 응답에 작업 종류가 없습니다.');\nlet task = s.driver;\nif (s.driver === 'text') {\n  if (Array.isArray(s.variants)) task = 'vision';\n  else {\n    const m = s.body?.messages?.find(m => m.role === 'user');\n    let data; try { data = JSON.parse(m?.content); } catch {}\n    if (data?.drafts && typeof data.drafts === 'object' && !Array.isArray(data.drafts) && Object.keys(data.drafts).length && typeof data.source === 'string') task = 'factReview';\n    else if (Array.isArray(data?.platforms) && data.platforms.length && data.common?.source) task = 'generate';\n    else return {json:{driver:'hold',status:'hold',reason:'글 작업 유형 확인 필요',runId:s.runId}};\n  }\n}\nreturn {json:{...s,task}};"
       },
+      "id": "4aabab3a-1319-4e34-a2b1-2addb85cb2b7",
       "name": "작업 계획",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1104,
         528
-      ],
-      "id": "69092dbc-37e9-5733-8b27-6cf693a871f5"
+      ]
     },
     {
       "parameters": {
@@ -257,48 +257,14 @@
         },
         "options": {}
       },
+      "id": "8855b291-9680-4a80-b35a-d619dfcd34c4",
       "name": "Notion 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1248,
         528
-      ],
-      "id": "0db344c4-a768-5e64-9151-6fbdc64fd7fb"
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "입력 유효",
-              "leftValue": "={{ $json.task === 'generate' || $json.task === 'factReview' }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "name": "글 작업인가?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1392,
-        672
-      ],
-      "id": "ec23292c-6484-53f8-9ee6-ac142ede73c8"
+      ]
     },
     {
       "parameters": {
@@ -325,14 +291,14 @@
         },
         "options": {}
       },
+      "id": "9d29b218-d70d-46e2-9570-4e3c86418063",
       "name": "이미지 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1488,
         1008
-      ],
-      "id": "ac29379e-eb3d-5c2c-bb9f-02d2f1605742"
+      ]
     },
     {
       "parameters": {
@@ -359,14 +325,14 @@
         },
         "options": {}
       },
+      "id": "753e510e-6075-4ce4-be04-66c79474fc91",
       "name": "파일 전송 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1600,
         1616
-      ],
-      "id": "ed6964af-2022-5537-9dc0-13cd89b0100f"
+      ]
     },
     {
       "parameters": {
@@ -393,14 +359,14 @@
         },
         "options": {}
       },
+      "id": "6967f58b-e12e-4751-ae53-895f846996e4",
       "name": "모든 단계 완료인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1952,
         1664
-      ],
-      "id": "ecf2af7c-257c-53d5-88ea-a423b478c12b"
+      ]
     },
     {
       "parameters": {
@@ -431,6 +397,7 @@
           "timeout": 900000
         }
       },
+      "id": "a73e56b6-5c94-43df-8bcb-b0e37ef16b3b",
       "name": "Notion 연결 작업",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -439,8 +406,7 @@
         544
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "1afe2820-4b9e-5d8b-a9ad-fbbabea40715"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -462,6 +428,7 @@
           "timeout": 900000
         }
       },
+      "id": "4844c45b-0676-468b-8379-f044d3fac9ee",
       "name": "플랫폼 글 3종 생성",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -470,8 +437,7 @@
         672
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "f2d985f2-6116-51da-9b32-a7ccabc1f05b"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -493,6 +459,7 @@
           "timeout": 900000
         }
       },
+      "id": "d5cbc73c-574b-4e59-a0a5-47440cb2ed19",
       "name": "대표 이미지 한 번 생성",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -501,12 +468,11 @@
         992
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "609b1f75-5926-534b-b4a9-5a1e47d9dc88"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
-        "url": "={{ 'https://storage.example.invalid/shared-v3/file?runId='+encodeURIComponent($json.runId)+'&sha256='+$json.file.sha256 }}",
+        "url": "={{ 'http://mission43-shared-v3:8787/shared-v3/file?runId='+encodeURIComponent($json.runId)+'&sha256='+$json.file.sha256 }}",
         "options": {
           "response": {
             "response": {
@@ -516,6 +482,7 @@
           "timeout": 120000
         }
       },
+      "id": "7c84f7fe-9b51-4e09-a14e-dd8d64aae395",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "보관 파일 읽기",
@@ -523,8 +490,7 @@
         1776,
         1600
       ],
-      "retryOnFail": false,
-      "id": "ddbab76f-d845-598e-b6a2-4302d82998fe"
+      "retryOnFail": false
     },
     {
       "parameters": {
@@ -563,6 +529,7 @@
           "timeout": 900000
         }
       },
+      "id": "f27d1a7c-9324-4cb7-a1ea-7f80a63d4aff",
       "name": "Notion 이미지 파일 전송",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -571,27 +538,26 @@
         1600
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "59b7fab9-cf3f-5f6f-831c-5ddc9b24c947"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "const step=$('작업 계획').item.json;return {json:{runId:step.runId,stepToken:step.stepToken,response:$json}};"
       },
+      "id": "a7f76673-5225-4930-a60e-c75f7ae1e5e8",
       "name": "응답과 단계 연결",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         3328,
         560
-      ],
-      "id": "eede961a-54f1-53ca-aff9-3dd6f02b9c92"
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/advance",
+        "url": "http://mission43-shared-v3:8787/shared-v3/advance",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json) }}",
@@ -606,6 +572,7 @@
           "timeout": 900000
         }
       },
+      "id": "581c8bf9-4b36-4789-968e-cab49734107d",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "응답 보관 및 다음 작업",
@@ -614,36 +581,35 @@
         1392
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "a502b1bd-e06d-5180-b18b-18abb050d2c8"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "return {json:{status:'completed',...$json.summary}};"
+        "jsCode": "const s=$json.summary??{};\nconst ok=$json.driver==='done'&&$json.status==='completed'&&s.notionVerified===true&&!!s.verifiedAt&&['instagram','blog','x'].every(k=>s.platforms?.[k]?.id&&s.proof14?.[k]?.blocks);\nconst {proof14,...summary}=s;\nreturn {json:{...summary,runId:$json.runId,status:ok?'completed':s.maintenance?'maintenance':'hold',notionVerified:!!ok,reason:ok||s.maintenance?'':'노션 저장 근거 부족'}};"
       },
+      "id": "f231bb97-ff81-4318-93fc-27c2f19f9ea0",
       "name": "완료 확인",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2128,
         1648
-      ],
-      "id": "b20b3a42-e574-594f-8983-320022c4a5d6"
+      ]
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "return {json:{status:$json.status??'hold',runId:$json.runId,reason:$json.reason}};"
+        "jsCode": "const x=$json;const failed=x.transportFailed||['failed','error','runtime_error','crashed'].includes(x.status)||!!x.error;\nreturn {json:{status:failed?'failed':'hold',sourceStatus:x.status,runId:x.runId,stage:x.phase,reason:x.reason||x.error?.message||'확인 필요',notionVerified:false}};"
       },
+      "id": "0d50499c-ff49-4da1-bebe-13b0e4e25b27",
       "name": "확인 필요 종료",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2448,
         1680
-      ],
-      "id": "c2079638-e83a-5431-86ea-0011e8a95158"
+      ]
     },
     {
       "parameters": {
@@ -652,14 +618,14 @@
         "width": 3152,
         "color": 5
       },
+      "id": "c886c562-4700-46be-a735-c649a4a1d0fc",
       "name": "연결 전 안내",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         448,
         48
-      ],
-      "id": "b1954fc2-3918-561a-8377-60ae7b0bd611"
+      ]
     },
     {
       "parameters": {
@@ -686,14 +652,14 @@
         },
         "options": {}
       },
+      "id": "0e7a47ea-afe8-4068-b43b-233357434bc9",
       "name": "시트 원문 한 건 확정",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         2432,
         176
-      ],
-      "id": "5f79d51a-f856-5956-9fa0-d876ed4f5a94"
+      ]
     },
     {
       "parameters": {
@@ -720,18 +686,18 @@
         },
         "options": {}
       },
+      "id": "2b2f1312-8c64-4d8c-ba35-cea79701e0e3",
       "name": "Notion 읽기인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         1408,
         512
-      ],
-      "id": "d24935e7-3cb2-5df2-a1fa-05de337798e2"
+      ]
     },
     {
       "parameters": {
-        "url": "={{ (() => {if(!new RegExp('^/v1/(data_sources/[a-f0-9-]+/query|pages(?:/[a-f0-9-]+)?|file_uploads(?:/[a-f0-9-]+)?)$').test($json.route))throw Error('허용하지 않은 Notion 경로');return 'https://api.notion.com'+$json.route;})() }}",
+        "url": "={{ (() => {if(!new RegExp('^/v1/(blocks/[a-f0-9]{32}/children|data_sources/[a-f0-9-]+/query|pages(?:/[a-f0-9-]+)?|file_uploads(?:/[a-f0-9-]+)?)$').test($json.route))throw Error('허용하지 않은 Notion 경로');return 'https://api.notion.com'+$json.route;})() }}",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "notionApi",
         "sendHeaders": true,
@@ -754,6 +720,7 @@
           "timeout": 900000
         }
       },
+      "id": "b1b45a66-fe3c-4b8a-8e40-85525d284dc0",
       "name": "Notion 상태 읽기",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -762,27 +729,26 @@
         512
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "03a078ca-3a49-5ce1-acf4-3e3fcc0467d1"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "const step=$('작업 계획').item.json;return {json:{runId:step.runId,stepToken:step.stepToken,response:$json}};"
       },
+      "id": "fa91c7fb-2e7a-4ef0-80c4-7e888d1059ee",
       "name": "원본과 단계 연결",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1968,
         992
-      ],
-      "id": "102a6364-daa5-57cb-a54c-97f4f7ab7eca"
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/advance",
+        "url": "http://mission43-shared-v3:8787/shared-v3/advance",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json) }}",
@@ -797,6 +763,7 @@
           "timeout": 900000
         }
       },
+      "id": "b1fc1d65-3dfd-4e13-8177-527140d735d2",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "단색 띠 제거 · PNG 3규격 변환 요청",
@@ -805,31 +772,22 @@
         992
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "e0c72c2b-d350-5961-8e98-cad8c5f098c8"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "jsCode": "const step=$input.first().json, files=step.variants;\nconst keys=['instagram','blog','x'];\nreturn keys.map((platform,i)=>{const f=files.find(v=>v.platform===platform);return {json:{platform,file:f??null,...(i===0?{step}:{})},pairedItem:{item:0}}});"
       },
+      "id": "26153ee5-bf0b-46fa-aa13-d9cb5c0dfcf9",
       "name": "PNG 세 규격 확인",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         1824,
         1280
-      ],
-      "id": "c549fe64-8e42-5998-9155-fa8444691b82"
+      ]
     },
     {
-      "id": "b0bbd778-e1b6-5817-a406-7b3e5b7b1ba1",
-      "name": "플랫폼별 분리",
-      "type": "n8n-nodes-base.switch",
-      "typeVersion": 3.2,
-      "position": [
-        2096,
-        1264
-      ],
       "parameters": {
         "rules": {
           "values": [
@@ -908,73 +866,80 @@
           ]
         },
         "options": {}
-      }
+      },
+      "id": "8d2e5e49-a6a7-4877-9b6f-1f49d5a2b1e6",
+      "name": "플랫폼별 분리",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2096,
+        1264
+      ]
     },
     {
-      "id": "3166e013-3910-53ad-81f3-a4804818fb60",
+      "parameters": {
+        "numberInputs": 3
+      },
+      "id": "993221b7-d1a4-4072-bd19-936a39cec84e",
       "name": "플랫폼 3종 합류",
       "type": "n8n-nodes-base.merge",
       "typeVersion": 3.2,
       "position": [
         2512,
         1248
-      ],
-      "parameters": {
-        "mode": "append",
-        "numberInputs": 3
-      }
+      ]
     },
     {
       "parameters": {
         "jsCode": "const x=$input.first().json,f=x.file;\nreturn [{json:{...x,valid:!!f&&f.platform==='instagram'&&f.width===1080&&f.height===1350&&/^[a-f0-9]{64}$/.test(f.sha256)&&f.name.endsWith('_instagram.png')},pairedItem:{item:0}}];"
       },
+      "id": "7e968ede-7982-4fbb-a7c7-0caf5390ca9a",
       "name": "인스타그램 1080×1350",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2320,
         1152
-      ],
-      "id": "b9d8dbfd-0bd0-5d3f-8e92-0f7f821e4f09"
+      ]
     },
     {
       "parameters": {
         "jsCode": "const x=$input.first().json,f=x.file;\nreturn [{json:{...x,valid:!!f&&f.platform==='blog'&&f.width===1080&&f.height===1080&&/^[a-f0-9]{64}$/.test(f.sha256)&&f.name.endsWith('_blog.png')},pairedItem:{item:0}}];"
       },
+      "id": "e673b43a-7b13-4b8e-988a-22bab2ae8e72",
       "name": "블로그 1080×1080",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2320,
         1280
-      ],
-      "id": "14e90dc0-d308-5a3f-b828-8b8cd7644dd8"
+      ]
     },
     {
       "parameters": {
         "jsCode": "const x=$input.first().json,f=x.file;\nreturn [{json:{...x,valid:!!f&&f.platform==='x'&&f.width===1600&&f.height===900&&/^[a-f0-9]{64}$/.test(f.sha256)&&f.name.endsWith('_x.png')},pairedItem:{item:0}}];"
       },
+      "id": "79d04700-e23c-41d8-8983-4ea5a4263efb",
       "name": "X 1600×900",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2320,
         1408
-      ],
-      "id": "90434b51-cc90-5a99-b8de-f9225415ff16"
+      ]
     },
     {
       "parameters": {
         "jsCode": "const rows=$input.all().map(t=>t.json),i=rows.findIndex(x=>x.step),step=rows[i].step;\nconst valid=rows.length===3&&step.variants.length===3&&rows.every(x=>x.valid)&&new Set(rows.map(x=>x.file.sha256)).size===3;\nreturn [{json:{...step,valid},pairedItem:{item:i}}];"
       },
+      "id": "8a8a9fb0-f650-49a9-9fb2-6ff6f4a92471",
       "name": "검수 요청 조립",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2656,
         1264
-      ],
-      "id": "e732688b-4713-5d0a-ada1-d35047a74424"
+      ]
     },
     {
       "parameters": {
@@ -1001,27 +966,27 @@
         },
         "options": {}
       },
+      "id": "23df702d-e05c-445c-8b8c-311a3c4cdee8",
       "name": "파일 규격 정상",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
         2800,
         1264
-      ],
-      "id": "2b223e80-f868-57f1-b0dd-e7c3cbc41618"
+      ]
     },
     {
       "parameters": {
         "jsCode": "return [{json:{statusCode:422,body:{error:{message:'PNG 규격 또는 파일 불일치'}}}}];"
       },
+      "id": "1f91b807-f8e5-4cc3-b68d-35badaecbef9",
       "name": "규격 오류 보류",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         2976,
         1408
-      ],
-      "id": "d0a436ba-e10b-521a-a19a-c46d2370141c"
+      ]
     },
     {
       "parameters": {
@@ -1043,6 +1008,7 @@
           "timeout": 900000
         }
       },
+      "id": "0f0038c5-f441-4df1-a9d8-162de21679e9",
       "name": "원본과 비교 · 잘림 검수",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1051,8 +1017,7 @@
         1248
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "b1afef02-702e-5a22-9e1d-c6a1cca356f1"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -1061,14 +1026,14 @@
         "width": 3136,
         "color": 4
       },
+      "id": "c2c78856-4720-4807-92d5-72000e08fa21",
       "name": "단계 안내 2",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         448,
         512
-      ],
-      "id": "db2a99c8-8f3c-52eb-932e-220730560a27"
+      ]
     },
     {
       "parameters": {
@@ -1077,14 +1042,14 @@
         "width": 3136,
         "color": 6
       },
+      "id": "1a0410b5-01a1-4363-aa5b-577d9d252a49",
       "name": "단계 안내 3",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         448,
         992
-      ],
-      "id": "89b03ce3-c52a-5743-bc9a-965ee73e6822"
+      ]
     },
     {
       "parameters": {
@@ -1093,14 +1058,48 @@
         "width": 3136,
         "color": 3
       },
+      "id": "ec02f9cd-2791-498f-badd-569cb66ea72b",
       "name": "단계 안내 4",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         448,
         1600
-      ],
-      "id": "46c46f01-4e77-5c1f-a5fc-7f2790c73fb9"
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "입력 유효",
+              "leftValue": "={{ $json.task === 'generate' || $json.task === 'factReview' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "6bb22567-7efd-46a2-af39-3252834073e0",
+      "name": "글 작업인가?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1392,
+        672
+      ]
     },
     {
       "parameters": {
@@ -1158,19 +1157,19 @@
         },
         "options": {}
       },
+      "id": "870c2312-8144-41c2-bdd9-dd19111cbfe6",
       "name": "글 생성인가 검수인가?",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
         1680,
         688
-      ],
-      "id": "d133b3ec-1242-4f82-8f38-930124800001"
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/advance",
+        "url": "http://mission43-shared-v3:8787/shared-v3/advance",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({runId: $('작업 계획').item.json.runId,stepToken: $('작업 계획').item.json.stepToken,response:$json}) }}",
@@ -1185,6 +1184,7 @@
           "timeout": 900000
         }
       },
+      "id": "fe891ebf-5bab-4e48-b635-f01ffae33af7",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "글자수·형식 검수",
@@ -1193,8 +1193,7 @@
         672
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "d133b3ec-1242-4f82-8f38-930124800002"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -1216,6 +1215,7 @@
           "timeout": 900000
         }
       },
+      "id": "9176b1b2-3d08-4d44-852f-81bb68668ab9",
       "name": "글 검수 · 원문 대조",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
@@ -1224,13 +1224,12 @@
         704
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "d133b3ec-1242-4f82-8f38-930124800005"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/advance",
+        "url": "http://mission43-shared-v3:8787/shared-v3/advance",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({runId: $('작업 계획').item.json.runId,stepToken: $('작업 계획').item.json.stepToken,response:$json}) }}",
@@ -1245,6 +1244,7 @@
           "timeout": 900000
         }
       },
+      "id": "de94c5e2-ec55-46a1-a060-f9049c3925ab",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "글 검수 결과 반영",
@@ -1253,8 +1253,7 @@
         704
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "d133b3ec-1242-4f82-8f38-930124800006"
+      "onError": "continueRegularOutput"
     },
     {
       "parameters": {
@@ -1312,19 +1311,19 @@
         },
         "options": {}
       },
+      "id": "367b755e-a71c-488c-a4ff-ca5ac7fc0406",
       "name": "이미지 생성인가 검수인가?",
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
         1648,
         1008
-      ],
-      "id": "d133b3ec-1242-4f82-8f38-930124800007"
+      ]
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://storage.example.invalid/shared-v3/advance",
+        "url": "http://mission43-shared-v3:8787/shared-v3/advance",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({runId: $('작업 계획').item.json.runId,stepToken: $('작업 계획').item.json.stepToken,response:$json}) }}",
@@ -1339,6 +1338,7 @@
           "timeout": 900000
         }
       },
+      "id": "31f36862-8ba7-4adf-84d2-fd73cc155aa4",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "name": "이미지 검수 결과 반영",
@@ -1347,11 +1347,9 @@
         1360
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput",
-      "id": "d133b3ec-1242-4f82-8f38-930124800009"
+      "onError": "continueRegularOutput"
     }
   ],
-  "pinData": {},
   "connections": {
     "Notion 폼 새 응답": {
       "main": [
@@ -1507,38 +1505,20 @@
         ]
       ]
     },
-    "글 작업인가?": {
-      "main": [
-        [
-          {
-            "node": "글 생성인가 검수인가?",
-            "index": 0,
-            "type": "main"
-          }
-        ],
-        [
-          {
-            "node": "이미지 작업인가",
-            "index": 0,
-            "type": "main"
-          }
-        ]
-      ]
-    },
     "이미지 작업인가": {
       "main": [
         [
           {
             "node": "이미지 생성인가 검수인가?",
-            "index": 0,
-            "type": "main"
+            "type": "main",
+            "index": 0
           }
         ],
         [
           {
             "node": "파일 전송 작업인가",
-            "index": 0,
-            "type": "main"
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1645,6 +1625,17 @@
         ]
       ]
     },
+    "응답 보관 및 다음 작업": {
+      "main": [
+        [
+          {
+            "node": "작업 계획",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "완료 확인": {
       "main": [
         [
@@ -1730,41 +1721,8 @@
         [
           {
             "node": "작업 계획",
-            "index": 0,
-            "type": "main"
-          }
-        ]
-      ]
-    },
-    "인스타그램 1080×1350": {
-      "main": [
-        [
-          {
-            "node": "플랫폼 3종 합류",
             "type": "main",
             "index": 0
-          }
-        ]
-      ]
-    },
-    "블로그 1080×1080": {
-      "main": [
-        [
-          {
-            "node": "플랫폼 3종 합류",
-            "type": "main",
-            "index": 1
-          }
-        ]
-      ]
-    },
-    "X 1600×900": {
-      "main": [
-        [
-          {
-            "node": "플랫폼 3종 합류",
-            "type": "main",
-            "index": 2
           }
         ]
       ]
@@ -1816,6 +1774,39 @@
         ]
       ]
     },
+    "인스타그램 1080×1350": {
+      "main": [
+        [
+          {
+            "node": "플랫폼 3종 합류",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "블로그 1080×1080": {
+      "main": [
+        [
+          {
+            "node": "플랫폼 3종 합류",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "X 1600×900": {
+      "main": [
+        [
+          {
+            "node": "플랫폼 3종 합류",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
     "검수 요청 조립": {
       "main": [
         [
@@ -1845,17 +1836,6 @@
         ]
       ]
     },
-    "원본과 비교 · 잘림 검수": {
-      "main": [
-        [
-          {
-            "node": "이미지 검수 결과 반영",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "규격 오류 보류": {
       "main": [
         [
@@ -1867,11 +1847,47 @@
         ]
       ]
     },
-    "응답 보관 및 다음 작업": {
+    "원본과 비교 · 잘림 검수": {
       "main": [
         [
           {
-            "node": "작업 계획",
+            "node": "이미지 검수 결과 반영",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "글 작업인가?": {
+      "main": [
+        [
+          {
+            "node": "글 생성인가 검수인가?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "이미지 작업인가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "글 생성인가 검수인가?": {
+      "main": [
+        [
+          {
+            "node": "플랫폼 글 3종 생성",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "글 검수 · 원문 대조",
             "type": "main",
             "index": 0
           }
@@ -1883,8 +1899,8 @@
         [
           {
             "node": "작업 계획",
-            "index": 0,
-            "type": "main"
+            "type": "main",
+            "index": 0
           }
         ]
       ]
@@ -1911,6 +1927,24 @@
         ]
       ]
     },
+    "이미지 생성인가 검수인가?": {
+      "main": [
+        [
+          {
+            "node": "대표 이미지 한 번 생성",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "PNG 세 규격 확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "이미지 검수 결과 반영": {
       "main": [
         [
@@ -1921,45 +1955,8 @@
           }
         ]
       ]
-    },
-    "글 생성인가 검수인가?": {
-      "main": [
-        [
-          {
-            "node": "플랫폼 글 3종 생성",
-            "index": 0,
-            "type": "main"
-          }
-        ],
-        [
-          {
-            "node": "글 검수 · 원문 대조",
-            "index": 0,
-            "type": "main"
-          }
-        ]
-      ]
-    },
-    "이미지 생성인가 검수인가?": {
-      "main": [
-        [
-          {
-            "node": "대표 이미지 한 번 생성",
-            "index": 0,
-            "type": "main"
-          }
-        ],
-        [
-          {
-            "node": "PNG 세 규격 확인",
-            "index": 0,
-            "type": "main"
-          }
-        ]
-      ]
     }
   },
-  "active": false,
   "settings": {
     "executionOrder": "v1",
     "binaryMode": "separate",
@@ -1967,6 +1964,5 @@
     "saveDataSuccessExecution": "all",
     "saveDataErrorExecution": "all"
   },
-  "nodeGroups": [],
-  "tags": []
+  "active": false
 }

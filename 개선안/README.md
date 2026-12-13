@@ -4,7 +4,7 @@
 
 ![기존 실행과 수정 설계의 단계별 비교](워크플로우비교.png)
 
-[비교 PDF](워크플로우비교.pdf) · [기존 n8n 캡처](../워크플로우구조.png) · [기존 실행 JSON](../워크플로우내보내기.json) · [수정안 전체 그림](mission43_workflow_v3.png) · [수정안 상세 PDF](mission43_workflow_v3.pdf)
+[비교 PDF](워크플로우비교.pdf) · [기존 n8n 캡처](../워크플로우구조.png) · [V3 공개용 JSON](../워크플로우내보내기.json) · [수정안 전체 그림](mission43_workflow_v3.png) · [수정안 상세 PDF](mission43_workflow_v3.pdf)
 
 ## 기존 워크플로우와 문제점
 

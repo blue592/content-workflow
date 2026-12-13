@@ -1,5 +1,5 @@
 {
-  "name": "미션 4-3 · 적용 버전·플랫폼별 생성·지속 재사용",
+  "name": "미션 4-3 · V3 · 시트 원문 1건과 공통 대표 이미지",
   "nodes": [
     {
       "parameters": {
@@ -13,34 +13,34 @@
         "dataSourceId": {
           "__rl": true,
           "mode": "id",
-          "value": "42b9b989-8124-8188-bb27-000b0782a85c"
+          "value": "00000000-0000-4000-8000-000000000001"
         },
         "simple": false
       },
-      "id": "784f05b0-a3aa-4352-8641-add9624bbe83",
       "name": "Notion 폼 새 응답",
       "type": "n8n-nodes-base.notionTrigger",
       "typeVersion": 1.1,
       "position": [
-        0,
-        0
-      ]
+        48,
+        -352
+      ],
+      "id": "63d4ee43-21e6-5424-84c0-43f9a52077d7"
     },
     {
       "parameters": {},
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        0,
-        190
+        -304,
+        -208
       ],
-      "id": "fe8cc495-3424-4c10-b696-799e0e34ede8",
-      "name": "수동으로 최근 요청 확인"
+      "name": "수동으로 최근 요청 확인",
+      "id": "b0dbacd2-0983-51d6-9e99-76b064cacc81"
     },
     {
       "parameters": {
         "method": "POST",
-        "url": "https://api.notion.com/v1/data_sources/42b9b989-8124-8188-bb27-000b0782a85c/query",
+        "url": "https://api.notion.com/v1/data_sources/00000000-0000-4000-8000-000000000001/query",
         "authentication": "predefinedCredentialType",
         "nodeCredentialType": "notionApi",
         "sendHeaders": true,
@@ -64,54 +64,53 @@
           "timeout": 180000
         }
       },
-      "id": "cafe5139-3837-4fd5-b83f-d6a5fafb6de9",
       "name": "최근 입력 읽기",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        0,
-        380
-      ]
+        -144,
+        -208
+      ],
+      "id": "afea0612-def7-5ad4-987f-e1aa7785a2b0"
     },
     {
       "parameters": {
         "jsCode": "const response=$input.first().json; if(!Array.isArray(response.results)||!response.results.length) throw new Error('Notion 입력 폼을 한 건 제출하세요.'); return response.results.map(p=>({json:p,pairedItem:{item:0}}));"
       },
-      "id": "172aaa70-edcc-4a96-9f63-c99d56b058dd",
       "name": "최근 입력 펼치기",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
         0,
-        570
-      ]
+        -208
+      ],
+      "id": "b4e24571-c9bf-588a-a5b4-b5b1cd9d76d5"
     },
     {
       "parameters": {
-        "jsCode": "const CONFIG={\"inputSourceId\":\"42b9b989-8124-8188-bb27-000b0782a85c\",\"outputSourceId\":\"42b9b989-8124-81b2-ac3c-000b16e1a2cd\",\"platformSourceId\":\"42e9b989-8124-8190-b14a-000bad147ddd\",\"spreadsheetId\":\"1DM15XBD5IqWHodehiCAbgnejNz6erU-cHbuisdaejls\",\"sheetRange\":\"가상뉴스!A1:Z1000\",\"textModel\":\"gpt-4.1\",\"imageModel\":\"gpt-image-2.6-flare\",\"notionVersion\":\"2025-09-03\"};\n\nreturn await (function normalize(){const seen = new Set();const read=(p)=>{if(typeof p==='string')return p;if(!p||typeof p!=='object')return '';if(p.title||p.rich_text)return(p.title||p.rich_text).map(t=>t.plain_text??t.text?.content??'').join('');return p.select?.name??p.url??'';};return $input.all().map((item,i)=>{const raw=item.json;const p=raw.properties??raw;const id=String(raw.id??'');const direct=read(p['직접 입력']??p['주제']??Object.values(p).find(v=>v&&typeof v==='object'&&Array.isArray(v.title))).trim();const choice=read(p['예시 주제 선택']).trim();const isDirect=!choice||choice==='직접 입력';const title=isDirect?direct:choice.replace(/^[^·]+·\\s*/,'').replace(/\\s*📄\\s*NEWS-\\d+\\s*$/,'').trim();const exampleIds={\"김하준의 데뷔 첫 홈런\":\"NEWS-021\",\"이도윤의 시즌 첫 완봉승\":\"NEWS-022\",\"박서준의 10경기 연속 안타\":\"NEWS-023\",\"정민재의 부상 복귀 첫 경기\":\"NEWS-024\",\"최지호의 3경기 연속 세이브\":\"NEWS-025\",\"서울 블루윙스의 3연승\":\"NEWS-026\",\"부산 웨이브스의 신인 선수 영입\":\"NEWS-027\",\"인천 마리너스의 새 유니폼 공개\":\"NEWS-028\",\"대전 스파크스의 홈 개막전 예고\":\"NEWS-029\",\"광주 레드폭스의 팬 사인회 소식\":\"NEWS-030\",\"해솔의 9회 끝내기 안타로 5-4 승리\":\"NEWS-001\",\"8회 역전 3점 홈런\":\"NEWS-031\",\"무사 만루를 막은 연속 삼진\":\"NEWS-032\",\"연장 11회 결승 2루타\":\"NEWS-033\",\"홈 보살로 막아낸 동점 득점\":\"NEWS-034\"};const articleId=(read(p['기사 ID'])||(isDirect?'':choice.match(/NEWS-\\d+/)?.[0]||exampleIds[title])||'').trim();const body = read(p['원문 내용'] ?? p['가상 기사 원문']).trim();\n    const sourceUrl=read(p['원문 링크']).trim(), sourceName=read(p['출처명']).trim();let reason='';if(!/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(id))reason='요청 페이지 ID가 없습니다.';else if(choice==='직접 입력'&&!direct)reason='직접 입력을 선택했다면 주제를 적어 주세요.';else if(!title||title.length>500||body.length>16000)reason='주제(1~500자) 또는 원문(최대 16000자)을 확인하세요.';else if(articleId&&!/^NEWS-\\d+$/.test(articleId))reason='기사 ID는 NEWS-001 형식이어야 합니다.';else if(!isDirect&&!articleId&&!body)reason='선택한 예시의 원문 연결이 없습니다. 기사 ID 또는 원문을 확인하세요.';else if(seen.has(id.replaceAll('-','').toLowerCase()))reason='동일 실행 안의 중복 요청입니다.';if(!reason)seen.add(id.replaceAll('-','').toLowerCase());return{json:{requestId:id, title, articleId, body, sourceUrl, sourceName,category:isDirect?read(p['분류']):choice.split('·')[0]?.trim(),status:reason?'rejected':'accepted',reason,valid:!reason,config:CONFIG},pairedItem:{item:i}};});}).call(this);"
+        "jsCode": "const CONFIG={\"inputSourceId\":\"00000000-0000-4000-8000-000000000001\",\"outputSourceId\":\"00000000-0000-4000-8000-000000000002\",\"platformSourceId\":\"00000000-0000-4000-8000-000000000003\",\"spreadsheetId\":\"REPLACE_GOOGLE_SHEET_ID\",\"sheetRange\":\"가상뉴스!A1:Z1000\",\"textModel\":\"gpt-4.1\",\"imageModel\":\"gpt-image-2.6-flare\",\"notionVersion\":\"2025-09-03\"};\n\nreturn await (function normalize(){const seen = new Set();const read=(p)=>{if(typeof p==='string')return p;if(!p||typeof p!=='object')return '';if(p.title||p.rich_text)return(p.title||p.rich_text).map(t=>t.plain_text??t.text?.content??'').join('');return p.select?.name??p.url??'';};return $input.all().map((item,i)=>{const raw=item.json;const p=raw.properties??raw;const id=String(raw.id??'');const direct=read(p['직접 입력']??p['주제']??Object.values(p).find(v=>v&&typeof v==='object'&&Array.isArray(v.title))).trim();const choice=read(p['예시 주제 선택']).trim();const isDirect=!choice||choice==='직접 입력';const title=isDirect?direct:choice.replace(/^[^·]+·\\s*/,'').replace(/\\s*📄\\s*NEWS-\\d+\\s*$/,'').trim();const exampleIds={\"김하준의 데뷔 첫 홈런\":\"NEWS-021\",\"이도윤의 시즌 첫 완봉승\":\"NEWS-022\",\"박서준의 10경기 연속 안타\":\"NEWS-023\",\"정민재의 부상 복귀 첫 경기\":\"NEWS-024\",\"최지호의 3경기 연속 세이브\":\"NEWS-025\",\"서울 블루윙스의 3연승\":\"NEWS-026\",\"부산 웨이브스의 신인 선수 영입\":\"NEWS-027\",\"인천 마리너스의 새 유니폼 공개\":\"NEWS-028\",\"대전 스파크스의 홈 개막전 예고\":\"NEWS-029\",\"광주 레드폭스의 팬 사인회 소식\":\"NEWS-030\",\"해솔의 9회 끝내기 안타로 5-4 승리\":\"NEWS-001\",\"8회 역전 3점 홈런\":\"NEWS-031\",\"무사 만루를 막은 연속 삼진\":\"NEWS-032\",\"연장 11회 결승 2루타\":\"NEWS-033\",\"홈 보살로 막아낸 동점 득점\":\"NEWS-034\"};const articleId=isDirect?'':exampleIds[title]||'';const body='',sourceUrl='',sourceName='';let reason='';if(!isDirect&&choice.match(/NEWS-\\d+/)?.[0]&&choice.match(/NEWS-\\d+/)[0]!==articleId)reason='예시와 기사 ID 불일치';else if(!/^[0-9a-f]{8}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{4}-?[0-9a-f]{12}$/i.test(id))reason='요청 페이지 ID가 없습니다.';else if(choice==='직접 입력'&&!direct)reason='직접 입력을 선택했다면 주제를 적어 주세요.';else if(!title||title.length>500||body.length>16000)reason='주제(1~500자) 또는 원문(최대 16000자)을 확인하세요.';else if(articleId&&!/^NEWS-\\d+$/.test(articleId))reason='기사 ID는 NEWS-001 형식이어야 합니다.';else if(!isDirect&&!articleId&&!body)reason='선택한 예시의 원문 연결이 없습니다. 기사 ID 또는 원문을 확인하세요.';else if(seen.has(id.replaceAll('-','').toLowerCase()))reason='동일 실행 안의 중복 요청입니다.';if(!reason)seen.add(id.replaceAll('-','').toLowerCase());return{json:{requestId:id, title, articleId, body, sourceUrl, sourceName,category:isDirect?read(p['분류']):choice.split('·')[0]?.trim(),status:reason?'rejected':'accepted',reason,valid:!reason,config:CONFIG},pairedItem:{item:i}};});}).call(this);"
       },
-      "id": "e27dc136-c3f7-4c4e-ab13-12fa4033034b",
       "name": "입력 정리",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        760
-      ]
+        160,
+        -208
+      ],
+      "id": "57be00de-6652-5045-9119-36e3771c533d"
     },
     {
-      "id": "mission43-v2-request-loop",
+      "parameters": {
+        "options": {}
+      },
       "name": "요청별 순차 처리",
       "type": "n8n-nodes-base.splitInBatches",
       "typeVersion": 3,
       "position": [
-        0,
-        950
+        320,
+        -208
       ],
-      "parameters": {
-        "batchSize": 1,
-        "options": {}
-      }
+      "id": "0d483210-e536-5f0a-bd68-23494cf49d2e"
     },
     {
       "parameters": {
@@ -138,42 +137,42 @@
         },
         "options": {}
       },
-      "id": "9d4c9ee5-6b12-4e40-aa47-ce7985ca9618",
       "name": "입력 유효",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        310,
-        0
-      ]
+        528,
+        -192
+      ],
+      "id": "34ea0429-15a6-5555-99ba-6579c600beb6"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const CONFIG={\"inputSourceId\":\"42b9b989-8124-8188-bb27-000b0782a85c\",\"outputSourceId\":\"42b9b989-8124-81b2-ac3c-000b16e1a2cd\",\"spreadsheetId\":\"\",\"sheetRange\":\"가상뉴스!A1:Z1000\",\"textModel\":\"gpt-4.1-mini\",\"imageModel\":\"gpt-image-2.6-flare\",\"notionVersion\":\"2025-09-03\"};\n\nreturn await (function(){return {json:{status:'rejected',reason:$json.reason,requestId:$json.requestId}};}).call(this);"
+        "jsCode": "const CONFIG={\"inputSourceId\":\"00000000-0000-4000-8000-000000000001\",\"outputSourceId\":\"00000000-0000-4000-8000-000000000002\",\"spreadsheetId\":\"\",\"sheetRange\":\"가상뉴스!A1:Z1000\",\"textModel\":\"gpt-4.1-mini\",\"imageModel\":\"gpt-image-2.6-flare\",\"notionVersion\":\"2025-09-03\"};\n\nreturn await (function(){return {json:{status:'rejected',reason:$json.reason,requestId:$json.requestId}};}).call(this);"
       },
-      "id": "bc81047d-d658-4b52-8558-3c6867761743",
       "name": "입력 반려",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        310,
-        190
-      ]
+        1552,
+        -112
+      ],
+      "id": "890d3935-a4ba-5c3b-bbdf-220c5848266d"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
         "jsCode": "return {json:$json};"
       },
-      "id": "1378b753-69e0-4174-870f-a012409c237e",
       "name": "요청 복원",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        310,
-        380
-      ]
+        720,
+        -208
+      ],
+      "id": "abef8fb7-1559-53cd-bbfb-411e0572fbe2"
     },
     {
       "parameters": {
@@ -186,8 +185,8 @@
           },
           "conditions": [
             {
-              "id": "기사 조회 필요",
-              "leftValue": "={{ Boolean($json.articleId) }}",
+              "id": "시트 검색 조건 확인",
+              "leftValue": "={{ Boolean($json.articleId || $json.title) }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -200,14 +199,14 @@
         },
         "options": {}
       },
-      "id": "b9b2062e-025a-4985-971b-575d34a18403",
-      "name": "기사 조회 필요",
+      "name": "시트 검색 조건 확인",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        310,
-        570
-      ]
+        928,
+        -208
+      ],
+      "id": "eb6ec4db-92e4-563f-9aa1-2cf70382ce64"
     },
     {
       "parameters": {
@@ -223,72 +222,71 @@
           "timeout": 180000
         }
       },
-      "id": "3ee64de9-acf2-4993-9709-636cc3a0add2",
       "name": "Google Sheets 원문 읽기",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        310,
-        760
-      ]
+        1136,
+        -224
+      ],
+      "id": "bfb78de9-b714-52fe-95da-e82682cf1257"
     },
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const req=$('요청 복원').item.json;let body=req.body;\nif(req.articleId){const rows=$json.values;if(!Array.isArray(rows)||!rows.length)throw Error('원문 시트가 비었습니다.');const h=rows[0],ix=['기사 ID','제목','본문'].map(k=>h.indexOf(k));if(ix.includes(-1))throw Error('원문 시트 헤더 오류');const found=rows.slice(1).filter(row=>row[ix[0]]===req.articleId);if(found.length!==1)throw Error('원문 ID가 정확히 한 건이어야 합니다.');body=String(found[0][ix[2]]??'').trim();}\nreturn {json:{requestId:req.requestId,title:req.title,articleId:req.articleId,category:req.category,sourceUrl:req.sourceUrl??'',sourceName:req.sourceName??'',body}};"
+        "jsCode": "const req=$('요청 복원').item.json;\nconst stop=reason=>({json:{...req,valid:false,status:'rejected',reason}});\nconst rows=$json.values;\nif(!Array.isArray(rows)||!rows.length)return stop('시트 조회 실패 또는 빈 시트');\nconst [id,t,b]=['기사 ID','제목','본문'].map(k=>rows[0].indexOf(k));\nif(Math.min(id,t,b)<0)return stop('시트 열 이름 불일치');\nconst clean=x=>String(x??'').normalize('NFC').trim().replace(/\\s+/g,' ').toLowerCase();\nconst q=clean(req.title);\nconst list=rows.slice(1);\nconst matches=list.filter(r=>req.articleId?r[id]===req.articleId:q&&clean(r[t]).includes(q));\nif(matches.length!==1)return stop('일치하는 기사 '+matches.length+'건. 제목을 구체적으로 입력하세요.');\nconst row=matches[0],articleId=row[id],title=String(row[t]??'').trim(),body=String(row[b]??'').trim();\nif(!/^NEWS-\\d{3,}$/.test(articleId)||list.filter(r=>r[id]===articleId).length!==1||!title||title.length>500||!body||body.length>16000)return stop('기사 ID 중복 또는 원문 누락·길이 오류');\nreturn {json:{valid:true,requestId:req.requestId,articleId,title,body,category:req.category,sourceName:'가상뉴스',sourceUrl:''}};"
       },
-      "id": "1d2bf696-b51b-4982-981b-0167caa65528",
       "name": "본문 확정",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        310,
-        950
-      ]
+        1280,
+        -224
+      ],
+      "id": "a580fa00-afb9-5fba-99e0-dc1c0ef36252"
     },
     {
-      "id": "mission43-v3-지속 작업 시작",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "name": "지속 작업 시작",
       "parameters": {
         "method": "POST",
-        "url": "http://mission43-runtime:8787/start",
+        "url": "https://storage.example.invalid/shared-v3/start",
         "sendBody": true,
-        "contentType": "json",
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({input:$json,executionId:$execution.id}) }}",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
         }
       },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "지속 작업 시작",
       "position": [
-        620,
-        0
+        1792,
+        -80
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "40735d9c-642a-54b8-af20-88330d7f6f18"
     },
     {
-      "id": "mission43-v3-작업 계획",
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const x=$json.body??$json; if(!x.driver)throw Error('저장 서비스 응답 오류'); return {json:x};"
+      },
       "name": "작업 계획",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        620,
-        190
+        544,
+        176
       ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "const x=$json.body??$json; if(!x.driver)throw Error('저장 서비스 응답 오류'); return {json:x};"
-      }
+      "id": "69092dbc-37e9-5733-8b27-6cf693a871f5"
     },
     {
       "parameters": {
@@ -315,14 +313,14 @@
         },
         "options": {}
       },
-      "id": "mission43-v3-Notion 작업인가",
       "name": "Notion 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        620,
-        380
-      ]
+        688,
+        176
+      ],
+      "id": "0db344c4-a768-5e64-9151-6fbdc64fd7fb"
     },
     {
       "parameters": {
@@ -349,14 +347,14 @@
         },
         "options": {}
       },
-      "id": "mission43-v3-글 검토 작업인가",
       "name": "글 검토 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        620,
-        570
-      ]
+        864,
+        416
+      ],
+      "id": "ec23292c-6484-53f8-9ee6-ac142ede73c8"
     },
     {
       "parameters": {
@@ -383,14 +381,14 @@
         },
         "options": {}
       },
-      "id": "mission43-v3-이미지 작업인가",
       "name": "이미지 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        620,
-        760
-      ]
+        1024,
+        576
+      ],
+      "id": "ac29379e-eb3d-5c2c-bb9f-02d2f1605742"
     },
     {
       "parameters": {
@@ -417,14 +415,14 @@
         },
         "options": {}
       },
-      "id": "mission43-v3-파일 전송 작업인가",
       "name": "파일 전송 작업인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        620,
-        950
-      ]
+        1136,
+        704
+      ],
+      "id": "ed6964af-2022-5537-9dc0-13cd89b0100f"
     },
     {
       "parameters": {
@@ -451,14 +449,14 @@
         },
         "options": {}
       },
-      "id": "mission43-v3-모든 단계 완료인가",
       "name": "모든 단계 완료인가",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        930,
-        0
-      ]
+        1648,
+        896
+      ],
+      "id": "ecf2af7c-257c-53d5-88ea-a423b478c12b"
     },
     {
       "parameters": {
@@ -475,31 +473,30 @@
             }
           ]
         },
-        "sendBody": "={{ $json.method!=='GET' }}",
+        "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json.body??{}) }}",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
-        },
-        "contentType": "json"
+        }
       },
-      "id": "3df4edb9-fbd2-415a-bc74-eb366817cfa5",
       "name": "Notion 연결 작업",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        930,
-        190
+        1040,
+        304
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "1afe2820-4b9e-5d8b-a9ad-fbbabea40715"
     },
     {
       "parameters": {
@@ -513,25 +510,24 @@
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
-        },
-        "contentType": "json"
+        }
       },
-      "id": "26f09bbf-9d30-470a-a82b-dea177da9c75",
       "name": "플랫폼 글 3종 생성",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        930,
-        380
+        1152,
+        432
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "f2d985f2-6116-51da-9b32-a7ccabc1f05b"
     },
     {
       "parameters": {
@@ -545,53 +541,46 @@
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
-        },
-        "contentType": "json"
+        }
       },
-      "id": "666da32c-7002-4cf1-8fe4-a27ec246f0d9",
       "name": "대표 이미지 한 번 생성",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        930,
-        570
+        1296,
+        560
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "609b1f75-5926-534b-b4a9-5a1e47d9dc88"
     },
     {
-      "id": "mission43-v3-보관 파일 읽기",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "name": "보관 파일 읽기",
       "parameters": {
-        "method": "GET",
-        "url": "={{ 'http://mission43-runtime:8787/file?runId='+encodeURIComponent($json.runId)+'&sha256='+$json.file.sha256 }}",
-        "sendBody": false,
-        "contentType": "json",
-        "specifyBody": "json",
+        "url": "={{ 'https://storage.example.invalid/shared-v3/file?runId='+encodeURIComponent($json.runId)+'&sha256='+$json.file.sha256 }}",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "file",
-              "outputPropertyName": "data"
+              "responseFormat": "file"
             }
           },
           "timeout": 120000
         }
       },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "보관 파일 읽기",
       "position": [
-        930,
-        760
+        1424,
+        688
       ],
       "retryOnFail": false,
-      "onError": "stopWorkflow"
+      "id": "ddbab76f-d845-598e-b6a2-4302d82998fe"
     },
     {
       "parameters": {
@@ -622,111 +611,214 @@
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
         }
       },
-      "id": "01330414-0197-47b4-921d-f8350bc61976",
       "name": "Notion 이미지 파일 전송",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        930,
-        950
+        1584,
+        688
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "59b7fab9-cf3f-5f6f-831c-5ddc9b24c947"
     },
     {
-      "id": "mission43-v3-응답과 단계 연결",
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const step=$('작업 계획').item.json;return {json:{runId:step.runId,stepToken:step.stepToken,response:$json}};"
+      },
       "name": "응답과 단계 연결",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1240,
-        0
+        1808,
+        576
       ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "const step=$('작업 계획').item.json;return {json:{runId:step.runId,stepToken:step.stepToken,response:$json}};"
-      }
+      "id": "eede961a-54f1-53ca-aff9-3dd6f02b9c92"
     },
     {
-      "id": "mission43-v3-단계 성공 보관 후 다음 작업",
-      "type": "n8n-nodes-base.httpRequest",
-      "typeVersion": 4.2,
-      "name": "단계 성공 보관 후 다음 작업",
       "parameters": {
         "method": "POST",
-        "url": "http://mission43-runtime:8787/advance",
+        "url": "https://storage.example.invalid/shared-v3/advance",
         "sendBody": true,
-        "contentType": "json",
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify($json) }}",
         "options": {
           "response": {
             "response": {
-              "responseFormat": "json",
               "fullResponse": true,
-              "neverError": true
+              "neverError": true,
+              "responseFormat": "json"
             }
           },
           "timeout": 900000
         }
       },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "name": "응답 보관 · PNG 3규격 변환 및 다음 작업",
       "position": [
-        1240,
-        190
+        1984,
+        688
       ],
       "retryOnFail": false,
-      "onError": "continueRegularOutput"
+      "onError": "continueRegularOutput",
+      "id": "a502b1bd-e06d-5180-b18b-18abb050d2c8"
     },
     {
-      "id": "3dc2fbe8-223b-4bb8-91b1-d4fee96ec60a",
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return {json:{status:'completed',...$json.summary}};"
+      },
       "name": "완료 확인",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1240,
-        380
+        1856,
+        880
       ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "return {json:{status:'completed',...$json.summary}};"
-      }
+      "id": "b20b3a42-e574-594f-8983-320022c4a5d6"
     },
     {
-      "id": "mission43-v3-확인 필요 종료",
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return {json:{status:$json.status??'hold',runId:$json.runId,reason:$json.reason}};"
+      },
       "name": "확인 필요 종료",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1240,
-        570
+        2032,
+        944
       ],
-      "parameters": {
-        "mode": "runOnceForEachItem",
-        "jsCode": "return {json:{status:$json.status??'hold',runId:$json.runId,reason:$json.reason}};"
-      }
+      "id": "c2079638-e83a-5431-86ea-0011e8a95158"
     },
     {
-      "id": "ec1aa9bc-e6a7-416d-a431-49b822f4202d",
+      "parameters": {
+        "content": "## V3 · 비활성 통합본\nNotion 폼 → 시트 원문 한 건 → 글 3종 → 정사각형 PNG 1장\n저장 서비스에서 원본 보관 및 중앙 자르기 → 3종 검토 → 노션 페이지별 1장\n전용 /shared-v3 경로와 기존 인증 연결 유지. 수동 시작은 최신 요청을 처리합니다.",
+        "height": 260,
+        "width": 950
+      },
       "name": "연결 전 안내",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
         0,
-        -420
+        -672
       ],
+      "id": "b1954fc2-3918-561a-8377-60ae7b0bd611"
+    },
+    {
       "parameters": {
-        "content": "## 적용 버전과 지속 재사용\nNotion 적용 7개 설정을 매 실행에서 읽고 해시를 검증합니다. 초안은 적용되지 않습니다.\n글·이미지 원본·변환·실제 검토·업로드·페이지 저장은 전용 내부 저장 서비스에 보관합니다.\n전송 불확실/크레딧 오류는 자동 유료 재시도를 멈춥니다.\nDocker 내부 전용 네트워크/데이터 볼륨 필수. 이 JSON은 인증 참조 없이 비활성입니다.\n기존 결과는 보존하며 새 버전을 새 행으로 저장합니다.",
-        "width": 950,
-        "height": 260
-      }
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "입력 유효",
+              "leftValue": "={{ $json.valid === true }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "시트 원문 한 건 확정",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1440,
+        -224
+      ],
+      "id": "5f79d51a-f856-5956-9fa0-d876ed4f5a94"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "입력 유효",
+              "leftValue": "={{ $json.method==='GET' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Notion 읽기인가",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        176
+      ],
+      "id": "d24935e7-3cb2-5df2-a1fa-05de337798e2"
+    },
+    {
+      "parameters": {
+        "url": "={{ (() => {if(!new RegExp('^/v1/(data_sources/[a-f0-9-]+/query|pages(?:/[a-f0-9-]+)?|file_uploads(?:/[a-f0-9-]+)?)$').test($json.route))throw Error('허용하지 않은 Notion 경로');return 'https://api.notion.com'+$json.route;})() }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "notionApi",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Notion-Version",
+              "value": "2025-09-03"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 900000
+        }
+      },
+      "name": "Notion 상태 읽기",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1024,
+        176
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput",
+      "id": "03a078ca-3a49-5ce1-acf4-3e3fcc0467d1"
     }
   ],
   "pinData": {},
@@ -831,14 +923,14 @@
       "main": [
         [
           {
-            "node": "기사 조회 필요",
+            "node": "시트 검색 조건 확인",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "기사 조회 필요": {
+    "시트 검색 조건 확인": {
       "main": [
         [
           {
@@ -849,7 +941,7 @@
         ],
         [
           {
-            "node": "본문 확정",
+            "node": "입력 반려",
             "type": "main",
             "index": 0
           }
@@ -871,7 +963,7 @@
       "main": [
         [
           {
-            "node": "지속 작업 시작",
+            "node": "시트 원문 한 건 확정",
             "type": "main",
             "index": 0
           }
@@ -904,7 +996,7 @@
       "main": [
         [
           {
-            "node": "Notion 연결 작업",
+            "node": "Notion 읽기인가",
             "type": "main",
             "index": 0
           }
@@ -972,17 +1064,6 @@
         ]
       ]
     },
-    "보관 파일 읽기": {
-      "main": [
-        [
-          {
-            "node": "Notion 이미지 파일 전송",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "모든 단계 완료인가": {
       "main": [
         [
@@ -1034,6 +1115,17 @@
         ]
       ]
     },
+    "보관 파일 읽기": {
+      "main": [
+        [
+          {
+            "node": "Notion 이미지 파일 전송",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
     "Notion 이미지 파일 전송": {
       "main": [
         [
@@ -1049,14 +1141,14 @@
       "main": [
         [
           {
-            "node": "단계 성공 보관 후 다음 작업",
+            "node": "응답 보관 · PNG 3규격 변환 및 다음 작업",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "단계 성공 보관 후 다음 작업": {
+    "응답 보관 · PNG 3규격 변환 및 다음 작업": {
       "main": [
         [
           {
@@ -1083,6 +1175,53 @@
         [
           {
             "node": "요청별 순차 처리",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "시트 원문 한 건 확정": {
+      "main": [
+        [
+          {
+            "node": "지속 작업 시작",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "입력 반려",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 읽기인가": {
+      "main": [
+        [
+          {
+            "node": "Notion 상태 읽기",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Notion 연결 작업",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notion 상태 읽기": {
+      "main": [
+        [
+          {
+            "node": "응답과 단계 연결",
             "type": "main",
             "index": 0
           }

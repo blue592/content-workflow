@@ -1,5 +1,0 @@
-node_modules/
-.runtime/
-shared-state/
-notion-config.json
-.env*
